@@ -8,6 +8,8 @@ const SILENT: AudioPlayer = {
   playEvents: () => {},
   stop: () => {},
   setVolume: () => {},
+  noteOn: () => {},
+  noteOff: () => {},
 }
 
 /** Player conforme as configurações (som ligado/desligado e volume). */

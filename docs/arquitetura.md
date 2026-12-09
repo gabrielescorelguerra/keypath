@@ -18,7 +18,7 @@ O KeyPath é uma **aplicação web estática** (SPA), sem backend:
 ├──────────────────────────────────────────────────────────────┤
 │ ui/                (componentes: teclado, bloco musical, quiz)│
 ├──────────────┬───────────────┬───────────────┬───────────────┤
-│ content/     │ data/         │ audio/        │ input/ (MIDI⏳)│
+│ content/     │ data/         │ audio/        │ input/ (MIDI) │
 │ catálogo     │ IndexedDB,    │ reprodução    │ entrada de    │
 │ + busca      │ backup        │               │ notas         │
 ├──────────────┴───────────────┴───────────────┴───────────────┤
@@ -66,7 +66,7 @@ src/
   content/                 carrega o catálogo compilado e monta o índice de busca
   data/                    banco (Dexie), repositórios, backup, migrações
   audio/                   AudioPlayer
-  input/                   NoteInput (teclado na tela; MIDI ⏳)
+  input/                   entrada MIDI (Web MIDI): eventos de nota, pedal, teclados
   ui/                      componentes reutilizáveis
   features/                inicio, trilhas, competencias, aulas, exercicios, biblioteca, diagnostico, configuracoes
   app/                     rotas, layout, providers
@@ -113,7 +113,7 @@ O código de `domain/` e `scripts/` usa extensão `.ts` explícita nos imports r
 - `useAudio()` aplica as Configurações: com o som desligado, os botões de tocar nem aparecem; o volume vem do controle.
 - **Condução de vozes:** sequências de acordes usam `voiceLead` (`domain/music`), que escolhe a inversão mais próxima do acorde anterior.
 - **Metrônomo** (`src/audio/metronome.ts`): agenda cada clique com antecedência no relógio do Web Audio (olha 120 ms à frente a cada 25 ms), o que mantém o tempo preciso mesmo com a aba ocupada. A agenda é uma função pura com testes (`metronomeSchedule.ts`), e o indicador visual acompanha cada batida. Piano e metrônomo compartilham um único `AudioContext` (`src/audio/context.ts`).
-- Quando o MIDI chegar, haverá a opção "não tocar som quando o teclado estiver conectado".
+- Com o teclado MIDI, o app toca o som das notas recebidas (com pedal de sustentação); a opção "Tocar o som do app quando eu tocar" desliga isso para teclados com som próprio.
 
 ## 7.1 Markdown e blocos musicais
 
@@ -127,13 +127,13 @@ O código de `domain/` e `scripts/` usa extensão `.ts` explícita nos imports r
 - Ignora acentos e maiúsculas ("harmonico" encontra "harmônico"), busca por prefixo, aceita erro de digitação em palavras de mais de 4 letras e exige todos os termos. O título vale mais que os sinônimos, que valem mais que o texto.
 - A busca fica no endereço (`#/biblioteca?q=...`), então dá para voltar a ela pelo histórico.
 
-## 8. Preparação para MIDI (sem implementação no MVP)
+## 8. Teclado MIDI
 
-O MVP deixa três pontos de extensão prontos:
-
-1. **`input/NoteInput`:** uma fonte de eventos `{ midi, velocity, on/off, time }`. No MVP existe apenas o teclado na tela, clicável, que toca o som. A fonte Web MIDI vai implementar a mesma interface.
-2. **`MasteryCriterion.method = 'performance'`:** o valor já está reservado no schema.
-3. **`Exercise.verification`** (a ser adicionado): regras flexíveis, como "estas classes de nota em qualquer inversão" ou "baixo obrigatório". Elas vão comparar os eventos capturados com o alvo usando `domain/music`.
+- **`input/midi.ts` (`MidiInput`):** pede acesso à Web MIDI, lista os teclados conectados (e acompanha quando entram e saem), interpreta as mensagens (nota, nota com velocidade zero, pedal CC 64) e publica eventos `{ midi, velocity, on, time }`, as teclas pressionadas e o estado do pedal. `useMidi()` expõe esse estado aos componentes; `midiInput.emit()` injeta notas nos testes.
+- **`app/MidiBridge`:** reconecta ao abrir (depois da primeira conexão), segue o teclado escolhido e toca o som com `audioPlayer.noteOn/noteOff`, segurando as notas enquanto o pedal está abaixado.
+- **`domain/music/identify.ts`:** `identifyChord` dá nome ao que está sendo tocado (inversão vira baixo invertido) e `matchesChord` confere contra uma cifra, em qualquer inversão.
+- **Onde aparece:** teclas afundadas em todos os teclados da tela, conferência nos blocos de acorde (e avanço automático nas sequências), "Tocando agora" nas configurações e o **Treino no teclado** (`/pratica/treino`): desafio de acordes cronometrado e escalas conferidas nota a nota. Sem MIDI, o treino funciona clicando no teclado da tela.
+- **Ainda não:** registrar o resultado como critério `performance` de domínio e verificar ritmo.
 
 Restrições conhecidas: o Web MIDI funciona em Chrome, Edge e Firefox, **mas não no Safari nem no iOS**. No Android, funciona no Chrome com USB OTG. Os recursos que dependem de MIDI precisam degradar com elegância.
 

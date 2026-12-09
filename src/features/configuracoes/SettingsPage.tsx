@@ -3,6 +3,7 @@ import { updateSettings, useSettings } from '@/data'
 import { formatPitchClass, type NoteNaming } from '@/domain/music'
 import { Loading, PageHeader } from '@/ui/Page'
 import { DataPanel } from '../dados/DataPanel.tsx'
+import { MidiSettings } from './MidiSettings.tsx'
 import styles from './SettingsPage.module.css'
 
 const NAMINGS: readonly { value: NoteNaming; label: string }[] = [
@@ -88,6 +89,19 @@ export function SettingsPage() {
               <span className="small num">{Math.round(settings.volume * 100)}%</span>
             </label>
           </div>
+        </section>
+
+        <section className="ladder" aria-labelledby="midi" id="teclado-midi">
+          <div className="ladder-label">
+            <h2 id="midi" className={styles.groupTitle}>
+              Teclado MIDI
+            </h2>
+            <p className={styles.groupText}>
+              Ligue seu teclado por cabo: as teclas aparecem na tela, o app reconhece os acordes e
+              confere os treinos.
+            </p>
+          </div>
+          <MidiSettings settings={settings} />
         </section>
 
         <section className="ladder" aria-labelledby="seus-dados">

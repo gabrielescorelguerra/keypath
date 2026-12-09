@@ -22,6 +22,9 @@ export interface AudioPlayer {
   playEvents(events: readonly NoteEvent[]): void
   stop(): void
   setVolume(volume: number): void
+  /** Começa uma nota sustentada (teclado MIDI): soa até `noteOff`. */
+  noteOn(midi: number, velocity?: number): void
+  noteOff(midi: number): void
 }
 
 /** Atraso (s) entre o pedido e o primeiro som; a animação do teclado usa o mesmo valor. */
@@ -36,6 +39,8 @@ class WebAudioPlayer implements AudioPlayer {
   private pianoReady = false
   private volume = 0.8
   private synthVoices = new Set<OscillatorNode>()
+  /** Notas abertas por noteOn, com a função que as encerra. */
+  private held = new Map<number, () => void>()
 
   private ensureContext(): AudioContext | null {
     const audio = getAudio()
@@ -161,6 +166,57 @@ class WebAudioPlayer implements AudioPlayer {
       }
     }
     this.synthVoices.clear()
+  }
+
+  noteOn(midi: number, velocity = 80) {
+    const context = this.ensureContext()
+    if (!context) return
+    this.noteOff(midi)
+    const time = context.currentTime
+    if (this.piano && this.pianoReady) {
+      const stopNote = this.piano.start({ note: midi, time, velocity })
+      this.held.set(midi, () => stopNote())
+      return
+    }
+    this.held.set(midi, this.sustainedSynth(midi, velocity, time))
+  }
+
+  noteOff(midi: number) {
+    const release = this.held.get(midi)
+    if (!release) return
+    this.held.delete(midi)
+    release()
+  }
+
+  /** Voz do sintetizador que se sustenta até ser solta (enquanto o piano carrega). */
+  private sustainedSynth(midi: number, velocity: number, time: number): () => void {
+    const context = this.context
+    const master = this.master
+    if (!context || !master) return () => {}
+    const level = 0.22 * (velocity / 127 + 0.3)
+    const envelope = context.createGain()
+    envelope.gain.setValueAtTime(0, time)
+    envelope.gain.linearRampToValueAtTime(level, time + 0.01)
+    envelope.gain.exponentialRampToValueAtTime(level * 0.35, time + 1.2)
+    envelope.connect(master)
+    const oscillator = context.createOscillator()
+    oscillator.type = 'triangle'
+    oscillator.frequency.value = 440 * 2 ** ((midi - 69) / 12)
+    oscillator.connect(envelope)
+    oscillator.start(time)
+    this.synthVoices.add(oscillator)
+    oscillator.onended = () => this.synthVoices.delete(oscillator)
+    return () => {
+      const now = context.currentTime
+      envelope.gain.cancelScheduledValues(now)
+      envelope.gain.setValueAtTime(Math.max(envelope.gain.value, 0.0001), now)
+      envelope.gain.exponentialRampToValueAtTime(0.0001, now + 0.25)
+      try {
+        oscillator.stop(now + 0.3)
+      } catch {
+        // já parado
+      }
+    }
   }
 
   setVolume(volume: number) {

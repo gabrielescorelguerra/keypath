@@ -94,12 +94,12 @@ O aluno tem dois caminhos para não precisar repetir conteúdo introdutório:
 
 **Métodos de verificação dos critérios:**
 
-| Método                       | Situação no MVP                                                            |
-| ---------------------------- | -------------------------------------------------------------------------- |
-| Quiz                         | ✅ Corrigido automaticamente                                               |
-| Autoavaliação                | ✅ Checklist com metas objetivas, opcionalmente exigida em dias diferentes |
-| Execução verificada por MIDI | ⏳ Pós-MVP. O mesmo exercício de execução ganha correção automática.       |
-| Revisão espaçada             | ⏳ Pós-MVP. As datas já ficam registradas desde o MVP.                     |
+| Método                       | Situação no MVP                                                                                                                |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Quiz                         | ✅ Corrigido automaticamente                                                                                                   |
+| Autoavaliação                | ✅ Checklist com metas objetivas, opcionalmente exigida em dias diferentes                                                     |
+| Execução verificada por MIDI | ✓ Teclado por cabo: acordes e escalas conferidos no Treino e nos blocos de acorde. ⏳ Contar para o domínio e verificar ritmo. |
+| Revisão espaçada             | ⏳ Pós-MVP. As datas já ficam registradas desde o MVP.                                                                         |
 
 No MVP, os exercícios de execução são avaliados por **autoavaliação estruturada**. Por exemplo: "toquei nas 12 tonalidades a 60 bpm sem parar".
 
@@ -188,7 +188,7 @@ A ordem de prioridade é:
 
 ### Futuro
 
-- Integração MIDI: verificação de notas e acordes e, depois, de ritmo.
+- Integração MIDI: verificação de ritmo e resultados do treino contando para o domínio.
 - Revisão espaçada.
 - Objetivos pessoais na recomendação.
 - Outras trilhas e estilos.

@@ -34,6 +34,7 @@ export {
   type ChordQuality,
   type ChordQualityId,
 } from './chords.ts'
+export { identifyChord, matchesChord, pitchClassSet } from './identify.ts'
 export { SCALE_TYPES, isScaleType, scaleNotes, type ScaleType } from './scales.ts'
 export { MAJOR_KEYS, MINOR_KEYS, parseKey, type Key, type KeyMode } from './keys.ts'
 export {

@@ -6,6 +6,7 @@ import {
   type NoteName,
   type NoteNaming,
 } from '@/domain/music'
+import { useMidi } from '@/input'
 import styles from './Music.module.css'
 
 const WHITE = new Set([0, 2, 4, 5, 7, 9, 11])
@@ -37,12 +38,15 @@ export function Keyboard({
   readonly notes: readonly NoteName[]
   readonly naming: NoteNaming
   readonly minOctaves?: number
-  readonly pressed?: ReadonlySet<number>
-  readonly onPress?: (midi: number) => void
+  readonly pressed?: ReadonlySet<number> | undefined
+  readonly onPress?: ((midi: number) => void) | undefined
   readonly onRelease?: (midi: number) => void
   /** Rótulos no lugar dos nomes das notas (ex.: graus "1", "♭3"). */
   readonly labels?: ReadonlyMap<NoteName, string> | undefined
 }) {
+  // Teclas tocadas no teclado MIDI também aparecem afundadas.
+  const midiHeld = useMidi().held
+  const isPressed = (midi: number) => pressed?.has(midi) === true || midiHeld.has(midi)
   const textFor = (note: NoteName) => labels?.get(note) ?? keyLabel(note, naming)
   const playable = onPress !== undefined
   const keyProps = (midi: number) =>
@@ -104,7 +108,7 @@ export function Keyboard({
               className={note ? styles.whiteOn : styles.white}
               data-midi={midi}
               data-on={note ? 'true' : undefined}
-              data-pressed={pressed?.has(midi) ? 'true' : undefined}
+              data-pressed={isPressed(midi) ? 'true' : undefined}
               {...keyProps(midi)}
             />
             {note && (
@@ -136,7 +140,7 @@ export function Keyboard({
                 className={note ? styles.blackOn : styles.black}
                 data-midi={midi}
                 data-on={note ? 'true' : undefined}
-                data-pressed={pressed?.has(midi) ? 'true' : undefined}
+                data-pressed={isPressed(midi) ? 'true' : undefined}
                 {...keyProps(midi)}
               />
               {note && (

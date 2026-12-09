@@ -586,3 +586,9 @@
   line-height: 0.95;
   letter-spacing: -0.02em;
 }
+
+.headerActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}

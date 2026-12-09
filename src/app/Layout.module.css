@@ -48,6 +48,32 @@
   margin-top: var(--space-7);
 }
 
+.midi {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+  padding: var(--space-1) var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--console-text-3);
+  text-decoration: none;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.midi:hover {
+  color: var(--console-text);
+}
+
+.midiDot {
+  width: 0.5rem;
+  height: 0.5rem;
+  flex: none;
+  border-radius: 50%;
+  background: var(--color-success);
+}
+
 .navTitle {
   padding: 0 var(--space-2) var(--space-2);
   font-size: var(--text-sm);
@@ -166,8 +192,13 @@
 
   .brandName,
   .navTitle,
-  .trackMeter {
+  .trackMeter,
+  .midi span:last-child {
     display: none;
+  }
+
+  .midi {
+    margin: 0 var(--space-2);
   }
 
   .nav,

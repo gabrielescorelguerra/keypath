@@ -8,6 +8,7 @@ import {
   INTERVAL_NAMES,
   intervalLabel,
   labelNotes,
+  matchesChord,
   pitchClassOf,
   transpose,
   formatChord,
@@ -25,8 +26,10 @@ import {
   type NoteName,
   type ScaleType,
 } from '@/domain/music'
+import { useMidi } from '@/input'
 import { Icon } from '../Icon.tsx'
 import { Keyboard } from './Keyboard.tsx'
+import { MidiChordCheck } from './MidiChordCheck.tsx'
 import { noteList } from './names.ts'
 import { chordScore, sequenceScore, stepStarts } from './score.ts'
 import {
@@ -153,6 +156,7 @@ export function ChordBlock({
         />
       </div>
       <p className={styles.notes}>{noteList(notes, naming)}</p>
+      <MidiChordCheck chord={chord} naming={naming} />
     </figure>
   )
 }
@@ -200,6 +204,23 @@ function ChordSequence({
   const labels =
     showIntervals && currentChord ? labelNotes(current, chordToneLabels(currentChord)) : undefined
 
+  // Com o teclado MIDI: acertou o acorde selecionado, passa para o próximo.
+  // Só avança de novo depois que as mãos mudam de posição (acordes repetidos).
+  const midi = useMidi()
+  const armed = useRef(true)
+  const hit =
+    midi.status === 'ready' && currentChord !== undefined && matchesChord(midi.held, currentChord)
+  useEffect(() => {
+    if (!hit) {
+      armed.current = true
+      return
+    }
+    if (!armed.current) return
+    armed.current = false
+    const timer = window.setTimeout(() => setSelected((i) => (i + 1) % items.length), 350)
+    return () => window.clearTimeout(timer)
+  }, [hit, items.length])
+
   return (
     <figure className={styles.block}>
       <figcaption className={styles.header}>
@@ -235,6 +256,12 @@ function ChordSequence({
         />
       </div>
       <p className={styles.notes}>{noteList(current, naming)}</p>
+      {currentChord && midi.status === 'ready' && (
+        <>
+          <MidiChordCheck chord={currentChord} naming={naming} />
+          <p className="xsmall faint">Ao acertar, o próximo acorde é selecionado.</p>
+        </>
+      )}
     </figure>
   )
 }

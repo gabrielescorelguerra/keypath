@@ -52,6 +52,9 @@ export const settingsSchema = z.object({
   soundEnabled: z.boolean().default(true),
   volume: z.number().min(0).max(1).default(0.8),
   goals: z.array(z.string()).default([]),
+  midiSound: z.boolean().default(true),
+  midiAutoConnect: z.boolean().default(false),
+  midiDevice: z.string().nullable().default(null),
 })
 
 const nullableText = z.string().nullable().default(null)
@@ -105,6 +108,9 @@ export const backupDataSchema = z.object({
     soundEnabled: true,
     volume: 0.8,
     goals: [],
+    midiSound: true,
+    midiAutoConnect: false,
+    midiDevice: null,
   }),
   songs: z.array(songSchema).default([]),
   attachments: z.array(attachmentSchema).default([]),
