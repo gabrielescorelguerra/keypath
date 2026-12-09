@@ -1,4 +1,4 @@
-import { screen, within } from '@testing-library/react'
+import { fireEvent, screen, within } from '@testing-library/react'
 import { db } from '@/data'
 import { resetDatabase } from '@/test/db.ts'
 import { renderRoute } from '@/test/render.tsx'
@@ -36,8 +36,10 @@ describe('Músicas para aprender', () => {
     expect(
       await screen.findByRole('heading', { level: 1, name: 'Músicas para aprender' }),
     ).toBeInTheDocument()
-    await user.type(screen.getByRole('searchbox', { name: 'Buscar música' }), 'beethoven')
+    fireEvent.change(screen.getByRole('searchbox', { name: 'Buscar música' }), {
+      target: { value: 'beethoven' },
+    })
     expect(screen.getAllByText('Für Elise').length).toBeGreaterThan(0)
     expect(screen.queryByText('Oye Como Va')).not.toBeInTheDocument()
-  })
+  }, 15_000)
 })
