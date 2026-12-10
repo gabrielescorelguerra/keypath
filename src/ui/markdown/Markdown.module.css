@@ -1,7 +1,18 @@
 .prose {
   font-size: 1.0625rem;
-  line-height: 1.7;
+  line-height: 1.72;
   color: var(--color-text);
+}
+
+/* Negrito no texto corrido como um grifo de marca-texto bem leve. */
+.prose p > strong,
+.prose li > strong,
+.prose td > strong {
+  background: linear-gradient(
+    transparent 62%,
+    color-mix(in srgb, var(--color-accent) 16%, transparent) 62%
+  );
+  border-radius: 1px;
 }
 
 .prose > :first-child {
@@ -63,6 +74,14 @@
   border-bottom: 1px solid var(--color-border-strong);
 }
 
+.tableWrap tbody tr {
+  transition: background-color var(--t-fast) var(--ease);
+}
+
+.tableWrap tbody tr:hover {
+  background: var(--color-hover);
+}
+
 .tableWrap table {
   border-collapse: collapse;
   min-width: 100%;
@@ -92,10 +111,11 @@
   font-weight: 500;
 }
 
+/* Anotações de caderno: papel colado com a borda esquerda marcada. */
 .callout {
   margin: var(--space-5) 0;
   padding: var(--space-4) var(--space-5);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm) var(--radius-lg) var(--radius-lg) var(--radius-sm);
   font-size: var(--text-base);
   line-height: 1.6;
 }
@@ -106,13 +126,16 @@
 
 .calloutTitle {
   display: block;
-  font-size: var(--text-sm);
-  font-weight: 600;
+  background: none;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--text-md);
+  font-weight: 500;
 }
 
 .mistake {
   background: var(--color-danger-soft);
-  box-shadow: inset 2px 0 0 var(--color-danger);
+  box-shadow: inset 3px 0 0 color-mix(in srgb, var(--color-danger) 75%, transparent);
 }
 
 .mistake .calloutTitle {
@@ -120,10 +143,10 @@
 }
 
 .note {
-  background: var(--color-accent-soft);
-  box-shadow: inset 2px 0 0 var(--color-accent);
+  background: var(--color-olive-soft);
+  box-shadow: inset 3px 0 0 var(--color-olive);
 }
 
 .note .calloutTitle {
-  color: var(--color-accent-text);
+  color: var(--color-olive-text);
 }

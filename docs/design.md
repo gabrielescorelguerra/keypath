@@ -229,3 +229,40 @@ Rótulos em mono maiúsculo deixam de existir. A hierarquia vem de tamanho, peso
 
 - Páginas de formulário (Configurações, Repertório) continuam mais convencionais por natureza.
 - O tema claro foi verificado, mas a direção de arte foi desenhada primeiro para o escuro.
+
+## 9. Evolução "Sala de estudo" (v1.2 · dez/2026)
+
+A estrutura, a hierarquia tipográfica e a navegação continuam as da direção "Estúdio". O que muda é o clima: **um caderno de estudos musicais aberto sobre a mesa, numa biblioteca aconchegante, ao lado de um piano com luz quente**.
+
+### 9.1 Paleta
+
+| Papel                   | Claro           | Escuro    | Uso                              |
+| ----------------------- | --------------- | --------- | -------------------------------- |
+| Papel (fundo)           | `#F3ECE0` creme | `#1B1612` | página                           |
+| Folha (superfície)      | `#FBF7EF`       | `#231D17` | blocos musicais, campos, painéis |
+| Areia (rebaixado)       | `#EBE2D3`       | `#15110D` | trilhos, controles segmentados   |
+| Tinta                   | `#2B231B`       | `#EFE4D2` | texto                            |
+| Madeira (barra lateral) | `#2A2019`       | `#14100C` | console, cama do teclado         |
+| Âmbar                   | `#C97A32`       | `#E09A55` | ação, nota escrita, item ativo   |
+| Oliva                   | `#6E7B3F`       | `#A7B26F` | concluído, correto, anotações    |
+
+Sem preto frio e sem cinza azulado: todas as sombras e transparências usam um marrom quente (`rgb(74 50 26 / …)`).
+
+### 9.2 Matéria
+
+- **Grão de papel:** ruído fractal gerado em SVG (`--paper-grain`), com 5,5% de opacidade no claro e 8% no escuro. Sem arquivo de imagem e sem prejuízo de contraste.
+- **Luz de luminária:** um halo âmbar muito fraco no alto da página (`--lamp`), fixo na janela.
+- **Profundidade:** `--shadow-paper` (folha apoiada no papel), `--shadow-raised` (hover) e `--shadow-lift` (destaque). As diferenças vêm primeiro do tom; a sombra só confirma.
+- **Forma:** raios de 4, 6, 10 e 14 px. Cartões só para o que se manipula (blocos musicais, alternativas, conclusões); o resto continua aberto, em linhas finas.
+
+### 9.3 Detalhes musicais e de caderno
+
+- **Progresso em compassos:** cada parte concluída vira uma **nota escrita na pauta** (cabeça oval âmbar), que entra com um pequeno impulso; o compasso da vez acende de leve.
+- **Linha de margem** de caderno entre a coluna de anotação e o conteúdo (`.ladder`).
+- **Grifo de marca-texto** leve no negrito do texto corrido.
+- **Anotações** (nota, erro comum) como papéis colados, com título em itálico serifado; notas em oliva.
+- **Teclado sobre a cama do piano:** feltro vermelho no topo e madeira em volta; blocos musicais como gravuras do material, com legenda em itálico.
+
+### 9.4 Movimento
+
+Curvas `--ease-soft` (natural) e `--ease-spring` (pequeno impulso), durações de 140 a 380 ms. Página entra subindo 8 px; etapa concluída e alternativa escolhida "assentam"; o fim da aula acende uma luz âmbar uma única vez; botões sobem 1 px no hover e afundam ao clicar, como teclas. Tudo respeita `prefers-reduced-motion`.

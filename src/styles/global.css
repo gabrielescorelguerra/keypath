@@ -16,7 +16,11 @@ html {
 
 body {
   margin: 0;
-  background: var(--color-bg);
+  /* Papel com grão finíssimo e a luz quente de uma luminária no canto. */
+  background:
+    var(--paper-grain),
+    radial-gradient(120% 70% at 14% -8%, var(--lamp), transparent 62%) fixed,
+    var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-sans);
   font-size: var(--text-base);
@@ -49,13 +53,13 @@ a:hover {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
-  border-radius: 2px;
+  outline: 2px solid color-mix(in srgb, var(--color-accent) 80%, transparent);
+  outline-offset: 3px;
+  border-radius: var(--radius-xs);
 }
 
 ::selection {
-  background: var(--color-accent-soft);
+  background: color-mix(in srgb, var(--color-accent) 24%, transparent);
 }
 
 code,

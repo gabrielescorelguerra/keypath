@@ -1,4 +1,4 @@
-/* Componentes globais — direção v2 "Partitura noturna" (docs/design.md §7). */
+/* Componentes globais — direção "Sala de estudo" (docs/design.md §9). */
 
 /* ---------- Texto ---------- */
 .muted {
@@ -116,6 +116,12 @@
   grid-template-columns: 11rem minmax(0, 1fr);
   gap: var(--space-5) var(--space-7);
   align-items: start;
+  /* Linha de margem de caderno entre a anotação e o conteúdo. */
+  background: linear-gradient(
+      color-mix(in srgb, var(--color-accent) 22%, transparent),
+      color-mix(in srgb, var(--color-accent) 22%, transparent)
+    )
+    no-repeat calc(11rem + var(--space-7) / 2) 0 / 1px 100%;
 }
 
 .ladder > .ladder-label {
@@ -143,6 +149,7 @@
   .ladder {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-2);
+    background: none;
   }
 
   .ladder > .ladder-label {
@@ -161,14 +168,16 @@
 /* Superfície real só onde há algo a manipular. */
 .panel.raised {
   background: var(--color-surface);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   padding: var(--space-5);
+  box-shadow: var(--shadow-paper);
 }
 
 .panel.sunken {
   background: var(--color-sunken);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   padding: var(--space-5);
+  box-shadow: inset 0 1px 3px rgb(74 50 26 / 0.08);
 }
 
 /* Lista pautada: só divisórias finas. */
@@ -180,7 +189,7 @@
 }
 
 .list > li {
-  padding: var(--space-3) 0;
+  padding: 0.875rem 0;
   border-bottom: 1px solid var(--color-border);
 }
 
@@ -193,8 +202,8 @@
   background: linear-gradient(
     90deg,
     transparent,
-    var(--color-hover) 8%,
-    var(--color-hover) 92%,
+    var(--color-hover) 6%,
+    var(--color-hover) 94%,
     transparent
   );
 }
@@ -250,15 +259,15 @@ a.plain:hover {
   color: var(--color-text);
   background: transparent;
   border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-xs);
+  border-radius: var(--radius-sm);
   cursor: pointer;
   text-decoration: none;
   transition:
     background-color var(--t-fast) var(--ease),
     border-color var(--t-fast) var(--ease),
     color var(--t-fast) var(--ease),
-    transform 60ms var(--ease),
-    box-shadow 60ms var(--ease);
+    transform var(--t-fast) var(--ease-soft),
+    box-shadow var(--t-base) var(--ease-soft);
 }
 
 a.button {
@@ -267,12 +276,15 @@ a.button {
 
 .button:hover {
   border-color: var(--color-text-3);
-  background: var(--color-hover);
+  background: var(--color-surface);
   color: var(--color-text);
+  box-shadow: var(--shadow-raised);
 }
 
 .button:active {
   transform: translateY(1px);
+  box-shadow: none;
+  transition-duration: 60ms;
 }
 
 .button:disabled {
@@ -281,25 +293,32 @@ a.button {
   transform: none;
 }
 
-/* Tecla: o botão principal afunda como uma tecla. */
+/* Tecla de âmbar: o botão principal afunda como uma tecla. */
 .button.primary {
-  color: #17140f;
+  color: var(--color-accent-contrast);
   background: var(--color-accent);
   border-color: transparent;
   font-weight: 600;
   box-shadow:
-    inset 0 -2px 0 rgb(0 0 0 / 0.22),
-    inset 0 1px 0 rgb(255 255 255 / 0.18);
+    inset 0 -2px 0 rgb(74 40 10 / 0.24),
+    inset 0 1px 0 rgb(255 245 225 / 0.28),
+    0 6px 16px -10px rgb(150 80 20 / 0.55);
 }
 
 .button.primary:hover {
-  color: #17140f;
-  background: color-mix(in srgb, var(--color-accent) 88%, #fff);
+  color: var(--color-accent-contrast);
+  background: color-mix(in srgb, var(--color-accent) 90%, #fff3dc);
   border-color: transparent;
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 -2px 0 rgb(74 40 10 / 0.24),
+    inset 0 1px 0 rgb(255 245 225 / 0.3),
+    0 10px 20px -10px rgb(150 80 20 / 0.6);
 }
 
 .button.primary:active {
-  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.25);
+  transform: translateY(1px);
+  box-shadow: inset 0 1px 3px rgb(74 40 10 / 0.3);
 }
 
 .button.ghost {
@@ -310,6 +329,7 @@ a.button {
 .button.ghost:hover {
   background: var(--color-hover);
   color: var(--color-text);
+  box-shadow: none;
 }
 
 .button.sm {
@@ -344,9 +364,11 @@ a.button {
   color: var(--color-text);
   background: var(--color-surface);
   border: 1px solid transparent;
-  border-radius: var(--radius-xs);
-  box-shadow: inset 0 0 0 1px var(--color-border);
-  transition: box-shadow var(--t-fast) var(--ease);
+  border-radius: var(--radius-sm);
+  box-shadow:
+    inset 0 0 0 1px var(--color-border),
+    inset 0 1px 2px rgb(74 50 26 / 0.05);
+  transition: box-shadow var(--t-base) var(--ease);
 }
 
 .input::placeholder,
@@ -389,8 +411,8 @@ input[type='radio'] {
   display: inline-flex;
   align-items: center;
   gap: 0.35em;
-  padding: 0.125rem 0.45rem;
-  border-radius: var(--radius-xs);
+  padding: 0.125rem 0.55rem;
+  border-radius: 999px;
   font-size: var(--text-sm);
   font-weight: 500;
   white-space: nowrap;
@@ -468,16 +490,18 @@ input[type='radio'] {
 }
 
 .progress {
-  height: 3px;
-  background: var(--color-border);
+  height: 4px;
+  border-radius: 999px;
+  background: var(--color-sunken);
   overflow: hidden;
 }
 
 .progress > span {
   display: block;
   height: 100%;
+  border-radius: inherit;
   background: var(--color-accent);
-  transition: width var(--t-slow) var(--ease);
+  transition: width var(--t-page) var(--ease-soft);
 }
 
 /* Medidor antigo em segmentos (mantido para compatibilidade). */
@@ -532,8 +556,8 @@ input[type='radio'] {
 }
 
 .banner.info::before {
-  background: #e5484d;
-  animation: pulse 1.6s var(--ease) infinite;
+  background: var(--color-rec);
+  animation: pulse 1.8s var(--ease) infinite;
 }
 
 .banner a {
@@ -575,12 +599,43 @@ input[type='radio'] {
 @keyframes enter {
   from {
     opacity: 0;
-    transform: translateY(4px);
+    transform: translateY(8px);
   }
 }
 
 .page-enter {
-  animation: enter var(--t-slow) var(--ease) both;
+  animation: enter var(--t-page) var(--ease-soft) both;
+}
+
+/* Algo concluído "assenta" no papel: cresce de leve e se acomoda. */
+@keyframes settle {
+  0% {
+    opacity: 0;
+    transform: scale(0.96) translateY(4px);
+  }
+  60% {
+    opacity: 1;
+  }
+}
+
+/* Uma luz âmbar que acende e se apaga uma vez (conclusão). */
+@keyframes warm-glow {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-accent) 40%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 14px transparent;
+  }
+}
+
+/* Nota escrita na pauta: aparece com um pequeno impulso. */
+@keyframes note-in {
+  0% {
+    transform: rotate(-20deg) scale(0);
+  }
+  100% {
+    transform: rotate(-20deg) scale(1);
+  }
 }
 
 @keyframes pulse {

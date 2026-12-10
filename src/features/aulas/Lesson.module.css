@@ -90,13 +90,15 @@
 .part[aria-current='step'] .partMark {
   border-color: var(--color-accent);
   color: var(--color-accent-text);
-  box-shadow: 0 0 0 3px var(--color-accent-soft);
+  background: var(--color-surface);
+  box-shadow: 0 0 0 4px var(--color-accent-soft);
 }
 
 .partMark[data-done='true'] {
-  background: var(--color-success);
-  border-color: var(--color-success);
-  color: #fff;
+  background: var(--color-olive);
+  border-color: var(--color-olive);
+  color: var(--color-on-ink);
+  animation: settle var(--t-page) var(--ease-spring) both;
 }
 
 .partTitle {
@@ -220,8 +222,17 @@
   gap: var(--space-1);
 }
 
+/* Fim da aula: o painel assenta e acende uma luz âmbar, uma vez. */
 .completed {
-  border-color: color-mix(in srgb, var(--color-success) 40%, var(--color-border));
+  padding: var(--space-5) var(--space-6);
+  background:
+    linear-gradient(135deg, var(--color-olive-soft), transparent 55%), var(--color-surface);
+  border: 1px solid color-mix(in srgb, var(--color-olive) 35%, var(--color-border));
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-paper);
+  animation:
+    settle var(--t-page) var(--ease-soft) both,
+    warm-glow 1.4s var(--ease-soft) 0.2s 1;
 }
 
 .completedTitle {

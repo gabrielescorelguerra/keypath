@@ -1,8 +1,14 @@
+/* Bloco musical: uma "gravura" no papel do caderno — superfície um tom mais clara,
+   borda fina e sombra muito leve, sem virar um cartão de painel. */
 .block {
   margin: var(--space-6) 0;
-  padding: 0;
+  padding: var(--space-4) var(--space-5) var(--space-5);
   font-size: var(--text-base);
   line-height: 1.5;
+  background: var(--color-surface);
+  border: 1px solid color-mix(in srgb, var(--color-border) 80%, transparent);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-paper);
 }
 
 .header {
@@ -15,6 +21,7 @@
 
 .chordName {
   font-family: var(--font-display);
+  font-optical-sizing: auto;
   font-size: var(--text-xl);
   font-weight: 500;
   letter-spacing: -0.01em;
@@ -30,7 +37,9 @@
 }
 
 .caption {
-  font-size: var(--text-sm);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--text-md);
   color: var(--color-text-2);
 }
 
@@ -124,7 +133,8 @@
   width: fit-content;
   max-width: 100%;
   background: var(--color-sunken);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
+  box-shadow: inset 0 1px 2px rgb(74 50 26 / 0.08);
 }
 
 .chip {
@@ -135,7 +145,7 @@
   min-width: 3.25rem;
   padding: var(--space-1) var(--space-3);
   border: 0;
-  border-radius: 5px;
+  border-radius: var(--radius-sm);
   background: transparent;
   color: var(--color-text-2);
   cursor: pointer;
@@ -154,7 +164,7 @@
   background: var(--color-surface);
   color: var(--color-text);
   box-shadow:
-    0 1px 2px rgb(0 0 0 / 0.08),
+    0 1px 3px rgb(74 50 26 / 0.12),
     inset 0 -2px 0 var(--color-accent);
 }
 
@@ -168,12 +178,17 @@
   color: var(--color-text-3);
 }
 
-/* Teclado em moldura rebaixada */
-/* Teclado com feltro vermelho no topo, como num piano. */
+/* Teclado sobre a cama do piano: feltro vermelho no topo e madeira em volta. */
 .keys {
-  padding: 0 0 var(--space-2);
+  padding: 0 6px 6px;
   border-top: 3px solid var(--key-felt);
-  border-radius: 2px;
+  border-radius: 3px 3px var(--radius-md) var(--radius-md);
+  max-width: calc(42rem + 12px);
+  margin-inline: auto;
+  background: linear-gradient(180deg, var(--console-surface), var(--console-bg));
+  box-shadow:
+    inset 0 1px 0 rgb(255 236 210 / 0.06),
+    0 6px 14px -10px rgb(42 32 25 / 0.6);
 }
 
 .keyboard {
@@ -228,7 +243,7 @@
 
 .black[data-pressed='true'],
 .blackOn[data-pressed='true'] {
-  fill: color-mix(in srgb, var(--color-accent) 75%, #000);
+  fill: color-mix(in srgb, var(--color-accent) 75%, var(--key-black));
 }
 
 .keyboard[data-playable] rect {
@@ -251,11 +266,11 @@
 }
 
 .keyLabelOnWhite {
-  fill: #17181c;
+  fill: var(--key-black);
 }
 
 .keyLabelOnBlack {
-  fill: #17181c;
+  fill: var(--key-black);
   paint-order: stroke;
   stroke: var(--color-accent);
   stroke-width: 3px;
@@ -368,7 +383,7 @@
 
 .backingChords li[aria-current='true'] {
   background: var(--color-accent);
-  color: #17181c;
+  color: var(--color-accent-contrast);
 }
 
 /* Monitor do teclado MIDI */

@@ -39,8 +39,8 @@
 .lit {
   fill: var(--color-accent);
   transition:
-    height var(--t-slow) var(--ease),
-    y var(--t-slow) var(--ease);
+    height var(--t-page) var(--ease-soft),
+    y var(--t-page) var(--ease-soft);
 }
 
 .lit[data-partial='true'] {
@@ -51,7 +51,7 @@
 .measures {
   display: flex;
   align-items: stretch;
-  height: 14px;
+  height: 16px;
 }
 
 .measure {
@@ -71,28 +71,40 @@
   background: var(--color-border-strong);
 }
 
-/* Preenchimento do compasso concluído */
+/* Compasso concluído: uma nota escrita na pauta (cabeça oval inclinada). */
 .measure::after {
   content: '';
   position: absolute;
-  left: 3px;
-  right: 3px;
-  top: calc(50% - 2px);
-  height: 4px;
-  border-radius: 1px;
+  left: 50%;
+  top: 50%;
+  width: 9px;
+  height: 6.5px;
+  margin: -3.25px 0 0 -4.5px;
+  border-radius: 50%;
   background: var(--color-accent);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform var(--t-slow) var(--ease);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-accent) 14%, transparent);
+  transform: rotate(-20deg) scale(0);
+  transition: transform var(--t-page) var(--ease-spring);
 }
 
 .measure[data-done='true']::after {
-  transform: scaleX(1);
+  transform: rotate(-20deg) scale(1);
 }
 
+/* Compasso da vez: a pauta acende de leve. */
 .measure[data-current='true']::before {
   background: var(--color-accent);
-  opacity: 0.6;
+  opacity: 0.7;
+}
+
+.measure[data-current='true'] {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--color-accent) 9%, transparent) 30%,
+    color-mix(in srgb, var(--color-accent) 9%, transparent) 70%,
+    transparent
+  );
 }
 
 /* Barra dupla final */

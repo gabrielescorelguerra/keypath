@@ -143,5 +143,5 @@
   width: 0.65rem;
   height: 0.65rem;
   border-radius: 50%;
-  background: #c0392b;
+  background: var(--color-rec);
 }
