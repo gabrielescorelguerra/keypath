@@ -1,0 +1,468 @@
+/* Peças compartilhadas pelos três protótipos. */
+
+/* Verbete citado na aula: um marcador que abre a consulta ao lado. */
+.conceptMark {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: var(--space-3);
+  align-items: start;
+  width: 100%;
+  margin: var(--space-4) 0;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-olive);
+  border-radius: var(--radius-sm) var(--radius-md) var(--radius-md) var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    box-shadow var(--t-fast) var(--ease-soft),
+    transform var(--t-fast) var(--ease-soft);
+}
+.conceptMark:hover {
+  box-shadow: var(--shadow-raised);
+  transform: translateY(-1px);
+}
+.conceptMark svg {
+  margin-top: 3px;
+  color: var(--color-olive-text);
+}
+.conceptMark strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 500;
+}
+.conceptMark span span {
+  display: block;
+  color: var(--color-text-2);
+  font-size: var(--text-sm);
+}
+.conceptOpen {
+  align-self: center;
+  color: var(--color-olive-text);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+/* Exercício embutido */
+.exercise {
+  margin: var(--space-5) 0;
+  padding: var(--space-4) var(--space-5) var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-paper);
+}
+.exerciseHead {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  align-items: baseline;
+  margin-bottom: var(--space-3);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+}
+.exerciseHead strong {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 500;
+}
+.exerciseKind {
+  color: var(--color-accent-text);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+.quiz {
+  display: grid;
+  gap: var(--space-3);
+}
+.quizCount {
+  margin: 0;
+  color: var(--color-text-3);
+  font-size: var(--text-sm);
+}
+.quizPrompt {
+  margin: 0;
+  font-size: var(--text-md);
+  font-weight: 500;
+}
+.options {
+  display: grid;
+  gap: var(--space-2);
+}
+.option {
+  padding: 0.7rem var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform var(--t-fast) var(--ease-soft),
+    border-color var(--t-fast);
+}
+.option:hover:not(:disabled) {
+  border-color: var(--color-accent);
+  transform: translateX(2px);
+}
+.option:disabled {
+  cursor: default;
+}
+.option[data-state='right'] {
+  border-color: var(--color-olive);
+  background: var(--color-olive-soft);
+  animation: settle var(--t-slow) var(--ease-spring);
+}
+.option[data-state='wrong'] {
+  border-color: var(--color-danger);
+  background: var(--color-danger-soft);
+}
+.feedback {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-sunken);
+  font-size: var(--text-sm);
+}
+.feedback[data-correct='true'] {
+  background: var(--color-olive-soft);
+}
+.quizDone {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  margin: 0;
+  color: var(--color-olive-text);
+  font-weight: 600;
+}
+.routine :global(ol) {
+  margin-top: 0;
+}
+.checklist {
+  display: grid;
+  gap: var(--space-2);
+  margin: var(--space-3) 0 0;
+  padding: var(--space-3) 0 0;
+  border-top: 1px dashed var(--color-border);
+  list-style: none;
+}
+.checklist label {
+  display: flex;
+  gap: var(--space-2);
+  align-items: baseline;
+  cursor: pointer;
+}
+.checklist input {
+  accent-color: var(--color-olive);
+}
+
+/* Consulta */
+.consult {
+  display: grid;
+  gap: var(--space-3);
+}
+.search {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text-3);
+}
+.search:focus-within {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-accent-soft);
+}
+.search input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.7rem 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--text-md);
+}
+.consultHint {
+  margin: var(--space-2) 0 0;
+  color: var(--color-text-3);
+  font-size: var(--text-sm);
+}
+.results {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.results button {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  padding: var(--space-3) var(--space-2);
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.results button:hover {
+  background: var(--color-hover);
+}
+.results strong {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 500;
+}
+.results span {
+  color: var(--color-text-2);
+  font-size: var(--text-sm);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.chips button {
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+.chips button:hover {
+  border-color: var(--color-olive);
+  background: var(--color-olive-soft);
+}
+.chordLookup {
+  animation: note-in var(--t-base) var(--ease-soft);
+}
+.concept {
+  animation: note-in var(--t-base) var(--ease-soft);
+}
+.back {
+  display: inline-flex;
+  gap: var(--space-1);
+  align-items: center;
+  margin-bottom: var(--space-3);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-2);
+  font: inherit;
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+.conceptTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 500;
+}
+.conceptSummary {
+  margin: var(--space-2) 0 var(--space-4);
+  color: var(--color-text-2);
+  font-size: var(--text-md);
+}
+
+/* Desafio de acordes */
+.challenge {
+  display: grid;
+  gap: var(--space-3);
+}
+.challengeHead {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: baseline;
+}
+.challengeSymbol {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  line-height: 1;
+  transition: color var(--t-base);
+}
+.challengeSymbol[data-ok='true'] {
+  color: var(--color-olive-text);
+}
+.challengeHint {
+  margin: 0;
+  color: var(--color-text-3);
+  font-size: var(--text-xs);
+}
+.challengeDone {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-olive-soft);
+  color: var(--color-olive-text);
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  animation: settle var(--t-slow) var(--ease-spring);
+}
+
+.timer {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Pauta de prática: hastes sobre cinco linhas */
+.staff {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(14, 1fr);
+  gap: 6px;
+  align-items: end;
+  height: 72px;
+  padding: 0 2px;
+  background: repeating-linear-gradient(to top, var(--color-border) 0 1px, transparent 1px 18px);
+}
+.stem {
+  justify-self: center;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--color-text-2);
+  position: relative;
+}
+.stem::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 50%;
+  width: 10px;
+  height: 7px;
+  border-radius: 50%;
+  background: inherit;
+  transform: translateX(-80%) rotate(-20deg);
+}
+.stem[style*='height: 0%']::after {
+  display: none;
+}
+.stem[data-today='true'] {
+  background: var(--color-accent);
+}
+
+/* Painel lateral */
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: color-mix(in srgb, var(--color-ink) 28%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--t-base) var(--ease-soft);
+}
+.scrim[data-open='true'] {
+  opacity: 1;
+  pointer-events: auto;
+}
+.sheet {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 41;
+  display: flex;
+  flex-direction: column;
+  width: min(30rem, 100vw);
+  border-left: 1px solid var(--color-border);
+  background: var(--color-bg);
+  background-image: var(--paper-grain);
+  box-shadow: var(--shadow-lift);
+  visibility: hidden;
+  transform: translateX(102%);
+  transition:
+    transform var(--t-page) var(--ease-soft),
+    visibility 0s linear var(--t-page);
+}
+.sheet[data-wide='true'] {
+  width: min(44rem, 100vw);
+}
+.sheet[data-open='true'] {
+  visibility: visible;
+  transform: none;
+  transition: transform var(--t-page) var(--ease-soft);
+}
+.sheet[data-side='bottom'] {
+  top: auto;
+  left: 0;
+  width: 100%;
+  max-height: 86vh;
+  border-top: 1px solid var(--color-border);
+  border-left: 0;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  transform: translateY(102%);
+}
+.sheet[data-side='bottom'][data-open='true'] {
+  transform: none;
+}
+.sheetHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-3) var(--space-5);
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text-2);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+.close {
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--color-text-2);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.close:hover {
+  background: var(--color-hover);
+}
+.sheetBody {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-5);
+  overscroll-behavior: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet,
+  .scrim {
+    transition: none;
+  }
+}
+
+/* Foto com fundo de reserva: madeira escura com a luz da luminária. */
+.photo {
+  --photo-fallback:
+    radial-gradient(90% 120% at 78% 20%, #c97a3255, transparent 60%),
+    linear-gradient(160deg, #3a2a1e, #1c140e);
+  position: relative;
+  overflow: hidden;
+  background-color: #2a2019;
+  background-size: cover, cover;
+  background-repeat: no-repeat;
+}

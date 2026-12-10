@@ -1,0 +1,326 @@
+/* Os painéis fechados ficam fora da tela: sem rolagem lateral por causa deles. */
+:global(html),
+:global(body) {
+  overflow-x: clip;
+}
+
+/* Invólucro dos protótipos: troca de direção, visão geral e texto das propostas. */
+
+.switcher {
+  position: fixed;
+  bottom: max(14px, env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  z-index: 60;
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  padding: 4px;
+  border: 1px solid var(--console-line);
+  border-radius: 999px;
+  background: var(--console-bg);
+  background-image: var(--console-grain);
+  box-shadow: var(--shadow-lift);
+  color: var(--console-text);
+  font-size: var(--text-sm);
+  transform: translateX(-50%);
+}
+.switcher button {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  height: 2rem;
+  padding: 0 0.7rem;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--console-text-2);
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.switcher button:hover {
+  color: var(--console-text);
+}
+.switcher button[data-active='true'] {
+  background: var(--console-highlight);
+  color: var(--console-text);
+}
+.switchItem {
+  min-width: 2rem;
+  justify-content: center;
+  font-family: var(--font-display) !important;
+  font-size: var(--text-md) !important;
+}
+.switchItem[data-active='true'] {
+  background: var(--color-accent) !important;
+  color: var(--color-accent-contrast) !important;
+}
+.switchSep {
+  width: 1px;
+  height: 1.2rem;
+  margin: 0 4px;
+  background: var(--console-line);
+}
+.switchHome,
+.switchText {
+  font-weight: 500;
+}
+@media (max-width: 520px) {
+  .switchLabel {
+    display: none;
+  }
+}
+
+/* --- Visão geral ---------------------------------------------------- */
+.overview {
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: var(--space-7) max(5vw, 16px) 7rem;
+}
+.ovHead {
+  max-width: 48rem;
+}
+.ovBrand {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  margin: 0 0 var(--space-4);
+  color: var(--color-accent-text);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+.ovTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+.ovLead {
+  margin: var(--space-4) 0 0;
+  color: var(--color-text-2);
+  font-size: var(--text-lg);
+  line-height: 1.55;
+}
+.directions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+  margin-top: var(--space-7);
+}
+.direction {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-4) var(--space-4) var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-paper);
+}
+.direction[data-pick='true'] {
+  border-color: color-mix(in srgb, var(--color-accent) 50%, var(--color-border));
+}
+.plan {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: var(--space-4);
+}
+.dirLetter {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  margin: 0;
+  color: var(--color-text-3);
+  font-size: var(--text-sm);
+}
+.pickTag {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--color-accent-soft);
+  color: var(--color-accent-text);
+  font-weight: 600;
+}
+.dirName {
+  margin: var(--space-1) 0 var(--space-2);
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 500;
+}
+.dirTagline {
+  flex: 1;
+  margin: 0 0 var(--space-4);
+  color: var(--color-text-2);
+}
+.dirActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.ovProposal {
+  margin-top: var(--space-5);
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  background: var(--color-sunken);
+  animation: note-in var(--t-base) var(--ease-soft);
+}
+.ovSection {
+  display: grid;
+  grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
+  gap: var(--space-6);
+  margin-top: var(--space-8);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-border);
+}
+.ovAside h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 500;
+}
+.ovAside p {
+  margin: var(--space-3) 0 0;
+  color: var(--color-text-2);
+  font-size: var(--text-sm);
+}
+.recommendation {
+  max-width: 46rem;
+}
+.recommendation p {
+  margin: 0 0 var(--space-3);
+  line-height: 1.65;
+}
+.recTitle {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl) !important;
+  line-height: 1.2 !important;
+}
+.audit {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5) var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: audit;
+}
+.audit li {
+  counter-increment: audit;
+}
+.audit strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 500;
+}
+.audit strong::before {
+  content: counter(audit) '  ';
+  color: var(--color-accent-text);
+}
+.audit p {
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-2);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+.notes {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 46rem;
+  margin: 0;
+  padding-left: 1.1rem;
+  line-height: 1.6;
+}
+@media (max-width: 900px) {
+  .directions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ovSection {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+  .audit {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* --- Texto de uma proposta ------------------------------------------- */
+.proposal {
+  max-width: 46rem;
+  line-height: 1.6;
+}
+.proposal h3 {
+  margin: var(--space-5) 0 var(--space-2);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 500;
+}
+.proposal ul,
+.proposal ol {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding-left: 1.1rem;
+}
+.proposal p {
+  margin: 0;
+}
+.proposalLetter {
+  color: var(--color-accent-text);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+.proposalName {
+  margin: var(--space-1) 0 var(--space-3);
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  font-weight: 400;
+  line-height: 1.1;
+}
+.proposalConcept {
+  font-size: var(--text-md);
+}
+.tour {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+.tour button {
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+.tour button:hover {
+  border-color: var(--color-accent);
+}
+.split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+.pros li::marker {
+  color: var(--color-olive);
+}
+.cons li::marker {
+  color: var(--color-danger);
+}
+@media (max-width: 600px) {
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}
+
+/* No celular, acima da barra de navegação da direção A. */
+@media (max-width: 640px) {
+  .switcher {
+    bottom: calc(4.6rem + env(safe-area-inset-bottom, 0px));
+  }
+}

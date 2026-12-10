@@ -50,11 +50,18 @@ function precacheList(): Plugin {
   }
 }
 
+/** Build dos protótipos de redesign (npm run prototipos:build): entrada separada, sem service worker. */
+const PROTOTIPOS = process.env.KEYPATH_PROTOTIPOS === '1'
+
 export default defineConfig({
   // Caminho relativo: o build funciona em qualquer subpasta (ex.: GitHub Pages).
   base: './',
-  plugins: [react(), keypathContent(), precacheList()],
+  plugins: [react(), keypathContent(), ...(PROTOTIPOS ? [] : [precacheList()])],
+  ...(PROTOTIPOS ? { publicDir: false as const } : {}),
   build: {
+    ...(PROTOTIPOS
+      ? { outDir: 'dist-prototipos', rollupOptions: { input: 'prototipos.html' } }
+      : {}),
     // App pessoal, carregado uma vez: ~200 kB compactados no pacote principal é aceitável.
     // Dividir por página (React.lazy) fica para quando o tamanho fizer diferença.
     chunkSizeWarningLimit: 1000,

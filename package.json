@@ -18,7 +18,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "check": "npm run lint && npm run format:check && npm run typecheck && npm run content:check && npm run test",
-    "content:check": "tsx scripts/check-content.ts"
+    "content:check": "tsx scripts/check-content.ts",
+    "prototipos:build": "KEYPATH_PROTOTIPOS=1 vite build && mkdir -p dist-prototipos/fotos && cp -r src/prototipos/fotos/. dist-prototipos/fotos/ && cp public/favicon.svg dist-prototipos/"
   },
   "dependencies": {
     "@fontsource-variable/fraunces": "^5.3.0",

@@ -29,3 +29,4 @@ coverage
 # Dados pessoais: backups e arquivos importados nunca vão para o Git (D14)
 keypath-backup-*.json
 keypath-backup-*.zip
+dist-prototipos
