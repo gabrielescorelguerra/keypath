@@ -31,3 +31,14 @@ Requer Node 22 ou superior.
 | `npm run check`         | Lint, formatação, tipos e testes (o mesmo que a CI) |
 | `npm run build`         | Gera o site estático em `dist/`                     |
 | `npm run format`        | Formata todos os arquivos                           |
+
+## App Android (APK)
+
+O mesmo app, empacotado com [Capacitor](https://capacitorjs.com/) em `android/`. No Android o
+WebView não tem Web MIDI, então o teclado MIDI (USB) chega por um plugin nativo
+(`android/app/src/main/java/app/keypath/MidiPlugin.java` → `src/input/nativeMidi.ts`).
+
+A cada push na `main`, o workflow `Android` gera o APK assinado e publica a release
+`build-N` com o arquivo `keypath.apk` (versionName `build-N`, versionCode `N`). Ele precisa
+de dois segredos do repositório: `KEYPATH_KEYSTORE_BASE64` (a chave `.jks` em base64) e
+`KEYPATH_KEYSTORE_PASSWORD`. Use sempre a mesma chave, senão o Android recusa atualizar.

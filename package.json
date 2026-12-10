@@ -22,6 +22,10 @@
     "prototipos:build": "KEYPATH_PROTOTIPOS=1 vite build && mkdir -p dist-prototipos/fotos && cp -r src/prototipos/fotos/. dist-prototipos/fotos/ && cp public/favicon.svg dist-prototipos/"
   },
   "dependencies": {
+    "@capacitor/android": "8.6.3",
+    "@capacitor/core": "8.6.3",
+    "@capacitor/filesystem": "8.1.6",
+    "@capacitor/share": "8.0.3",
     "@fontsource-variable/fraunces": "^5.3.0",
     "@fontsource-variable/ibm-plex-sans": "^5.3.0",
     "@fontsource/ibm-plex-mono": "^5.3.0",
@@ -37,6 +41,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@capacitor/cli": "8.6.3",
     "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.10",

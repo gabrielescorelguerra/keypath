@@ -6,6 +6,7 @@ import { db } from './db.ts'
 import { getSettings, loadFacts, replaceAllData, setLastBackupAt } from './repositories.ts'
 import { backupDataSchema } from './schema.ts'
 import type { Settings } from './settings.ts'
+import { saveFile } from '@/platform/saveFile'
 
 export const BACKUP_FORMAT = 'keypath-backup'
 /**
@@ -224,17 +225,10 @@ export async function importBackup(backup: Backup): Promise<BackupSummary> {
   return summarizeBackup(backup.file)
 }
 
-/** Gera o arquivo de backup e inicia o download no navegador. */
+/** Gera o arquivo de backup e entrega ao usuário (download, ou "Compartilhar" no Android). */
 export async function downloadBackup(now: Date = new Date()): Promise<void> {
   const bytes = encodeBackup(await createBackup(now))
   const blob = new Blob([new Uint8Array(bytes)], { type: 'application/zip' })
-  const url = URL.createObjectURL(blob)
-  const link = document.createElement('a')
-  link.href = url
-  link.download = backupFileName(now)
-  document.body.append(link)
-  link.click()
-  link.remove()
-  setTimeout(() => URL.revokeObjectURL(url), 0)
+  await saveFile(blob, backupFileName(now))
   await setLastBackupAt(now)
 }

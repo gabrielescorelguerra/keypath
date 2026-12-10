@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react'
+import { isNativeApp } from '@/platform/native'
 
 /**
  * Funcionar sem internet e instalar no aparelho: registra o service worker
@@ -39,7 +40,8 @@ export function setupOffline() {
     installPrompt = null
     notify()
   })
-  if (!import.meta.env.PROD || !('serviceWorker' in navigator)) return
+  // No app Android os arquivos já vêm no APK: não há o que guardar num service worker.
+  if (!import.meta.env.PROD || isNativeApp || !('serviceWorker' in navigator)) return
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js', { scope: './' }).then(
       async () => {
@@ -54,7 +56,9 @@ export function setupOffline() {
 export type InstallState = 'installed' | 'available' | 'unavailable'
 
 function getInstallState(): InstallState {
-  if (installed || window.matchMedia?.('(display-mode: standalone)').matches) return 'installed'
+  if (installed || isNativeApp || window.matchMedia?.('(display-mode: standalone)').matches) {
+    return 'installed'
+  }
   return installPrompt ? 'available' : 'unavailable'
 }
 
