@@ -1,0 +1,134 @@
+/* Modo palco: ocupa a tela inteira, por cima do menu. */
+.stage {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.bar,
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-3) var(--space-5);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.footer {
+  border-top: 1px solid var(--color-border);
+  border-bottom: 0;
+}
+
+.exit {
+  font-size: var(--text-sm);
+}
+
+.position {
+  font-family: var(--font-mono);
+  color: var(--color-text-3);
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-left: auto;
+}
+
+.body {
+  overflow: auto;
+  padding: var(--space-5);
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+}
+
+.titleRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-5);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 4vw, 3rem);
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.key {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  color: var(--color-accent-text);
+}
+
+.keyFrom,
+.bpm {
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  color: var(--color-text-3);
+}
+
+.cues {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  border-left: 3px solid var(--color-accent);
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+}
+
+.cues p {
+  margin: 0;
+  font-size: var(--text-lg);
+}
+
+.cueLabel {
+  display: inline-block;
+  min-width: 7rem;
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-3);
+}
+
+.metronome {
+  max-width: 28rem;
+}
+
+.songNotes {
+  margin: 0;
+  white-space: pre-wrap;
+  color: var(--color-text-2);
+}
+
+.empty {
+  padding: var(--space-5);
+  color: var(--color-text-3);
+}
+
+.next {
+  flex: 1;
+  text-align: center;
+  color: var(--color-text-2);
+}
+
+@media (max-width: 40rem) {
+  .bar,
+  .footer,
+  .body {
+    padding-inline: var(--space-3);
+  }
+
+  .next {
+    order: -1;
+    flex-basis: 100%;
+  }
+}

@@ -13,8 +13,12 @@ const SAMPLE = [
 describe('cifras', () => {
   it('reconhece linhas de acordes, letra e acordes entre colchetes', () => {
     const lines = parseChart(SAMPLE)
-    expect(lines.map((l) => l.chords)).toEqual([false, false, true, false, true, false, false])
+    expect(lines.map((l) => l.chords)).toEqual([true, false, true, false, true, false, false])
     expect(chartChords(lines).map((c) => c.symbol)).toEqual([
+      'G',
+      'D/F#',
+      'Em',
+      'C',
       'G',
       'D/F#',
       'Em7',
@@ -25,9 +29,12 @@ describe('cifras', () => {
     ])
   })
 
-  it('"Intro:" com acordes não é linha de acordes, mas os nomes comuns da letra também não', () => {
+  it('"Intro:" seguido de acordes é linha de acordes; letra comum não', () => {
     const [intro] = parseChart('Intro: G D Em C')
-    expect(intro?.chords).toBe(false)
+    expect(intro?.chords).toBe(true)
+    expect(renderChart(parseChart('Intro: G D Em C'), { key: 'G', semitones: 2 })[0]?.text).toBe(
+      'Intro: A E F♯m D',
+    )
     const [lyric] = parseChart('E agora o que fazer')
     expect(lyric?.chords).toBe(false)
   })

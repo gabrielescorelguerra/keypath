@@ -1,5 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks'
-import type { Attachment, PracticeSession, Song } from '@/domain/practice'
+import type { Attachment, PracticeSession, Setlist, Song } from '@/domain/practice'
 import type { UserFacts } from '@/domain/progress'
 import { db } from './db.ts'
 import { getActiveSession } from './practice.ts'
@@ -63,4 +63,17 @@ export function usePastSessions(): readonly PracticeSession[] | undefined {
 
 export function useSession(id: string): PracticeSession | null | undefined {
   return useLiveQuery(async () => (await db.practiceSessions.get(id)) ?? null, [id])
+}
+
+/** Repertórios do dia, do mais recente para o mais antigo. */
+export function useSetlists(): readonly Setlist[] | undefined {
+  return useLiveQuery(async () =>
+    (await db.setlists.toArray()).sort((a, b) =>
+      (b.date ?? b.createdAt).localeCompare(a.date ?? a.createdAt),
+    ),
+  )
+}
+
+export function useSetlist(id: string): Setlist | null | undefined {
+  return useLiveQuery(async () => (await db.setlists.get(id)) ?? null, [id])
 }

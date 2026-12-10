@@ -47,10 +47,12 @@ function asChord(word: string): Chord | null {
 export function parseChartLine(line: string): ChartLine {
   const words = [...line.matchAll(/\S+/g)]
   const chordWords = words.map((m) => ({ text: m[0], column: m.index, chord: asChord(m[0]) }))
+  // Um rótulo no começo ("Intro:", "Refrão:", "Final:") não impede a linha de ser de acordes.
+  const isLabel = (w: { text: string }, i: number) => i === 0 && /^\S+:$/.test(w.text)
   const isChordLine =
     words.length > 0 &&
     chordWords.some((w) => w.chord) &&
-    chordWords.every((w) => w.chord || NEUTRAL_RE.test(w.text))
+    chordWords.every((w, i) => w.chord || NEUTRAL_RE.test(w.text) || isLabel(w, i))
   if (isChordLine) {
     const tokens: ChartToken[] = []
     let cursor = 0

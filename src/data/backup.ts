@@ -1,5 +1,5 @@
 import { strFromU8, strToU8, unzipSync, zipSync, type Zippable } from 'fflate'
-import type { Attachment, PracticeSession, Song } from '@/domain/practice'
+import type { Attachment, PracticeSession, Setlist, Song } from '@/domain/practice'
 import type { UserFacts } from '@/domain/progress'
 import * as z from 'zod'
 import { db } from './db.ts'
@@ -8,14 +8,18 @@ import { backupDataSchema } from './schema.ts'
 import type { Settings } from './settings.ts'
 
 export const BACKUP_FORMAT = 'keypath-backup'
-/** v1: progresso e configurações (JSON). v2: + repertório, anexos e sessões (ZIP com arquivos). */
-export const CURRENT_SCHEMA_VERSION = 2
+/**
+ * v1: progresso e configurações (JSON). v2: + repertório, anexos e sessões (ZIP com
+ * arquivos). v3: + repertórios do dia (modo ensaio).
+ */
+export const CURRENT_SCHEMA_VERSION = 3
 
 export interface BackupData extends UserFacts {
   readonly settings: Settings
   readonly songs: readonly Song[]
   readonly attachments: readonly Attachment[]
   readonly practiceSessions: readonly PracticeSession[]
+  readonly setlists: readonly Setlist[]
 }
 
 export interface BackupFile {
@@ -63,26 +67,30 @@ export type Migration = (data: unknown) => unknown
 export const MIGRATIONS: Readonly<Record<number, Migration>> = {
   // v1 → v2: surgem repertório, anexos e sessões (vazios).
   1: (data) => ({ ...(data as object), songs: [], attachments: [], practiceSessions: [] }),
+  // v2 → v3: surgem os repertórios do dia (vazios).
+  2: (data) => ({ ...(data as object), setlists: [] }),
 }
 
 const JSON_NAME = 'backup.json'
 const FILES_DIR = 'files/'
 
 export async function createBackup(now: Date = new Date()): Promise<Backup> {
-  const [facts, settings, songs, attachments, practiceSessions, blobs] = await Promise.all([
-    loadFacts(),
-    getSettings(),
-    db.songs.toArray(),
-    db.attachments.toArray(),
-    db.practiceSessions.toArray(),
-    db.blobs.toArray(),
-  ])
+  const [facts, settings, songs, attachments, practiceSessions, setlists, blobs] =
+    await Promise.all([
+      loadFacts(),
+      getSettings(),
+      db.songs.toArray(),
+      db.attachments.toArray(),
+      db.practiceSessions.toArray(),
+      db.setlists.toArray(),
+      db.blobs.toArray(),
+    ])
   return {
     file: {
       format: BACKUP_FORMAT,
       schemaVersion: CURRENT_SCHEMA_VERSION,
       exportedAt: now.toISOString(),
-      data: { ...facts, settings, songs, attachments, practiceSessions },
+      data: { ...facts, settings, songs, attachments, practiceSessions, setlists },
     },
     files: new Map(blobs.map((b) => [b.id, { data: b.data, mimeType: b.mimeType }])),
   }

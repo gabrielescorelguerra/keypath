@@ -65,3 +65,26 @@ export interface PracticeSession {
   readonly songs: readonly SessionSong[]
   readonly notes: string
 }
+
+/** Uma música no repertório do dia (ensaio ou culto). */
+export interface SetlistItem {
+  readonly songId: string
+  /** Tom em que será tocada hoje; `null` = o tom da música. */
+  readonly key: string | null
+  /** Timbre ou registro do teclado ("Pad + piano, registro 12"). */
+  readonly sound: string
+  /** Combinados e transição para a próxima ("pad em Ré, entra o líder"). */
+  readonly note: string
+}
+
+/** Repertório do dia: a lista de músicas de um ensaio ou culto, em ordem. */
+export interface Setlist {
+  readonly id: string
+  readonly title: string
+  /** Data (AAAA-MM-DD) ou `null`. */
+  readonly date: string | null
+  readonly items: readonly SetlistItem[]
+  readonly notes: string
+  readonly createdAt: string
+  readonly updatedAt: string
+}

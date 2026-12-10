@@ -1,5 +1,5 @@
 import { Dexie, type EntityTable } from 'dexie'
-import type { Attachment, PracticeSession, Song } from '@/domain/practice'
+import type { Attachment, PracticeSession, Setlist, Song } from '@/domain/practice'
 import type { Attempt, Declaration, LessonProgress } from '@/domain/progress'
 import type { Settings } from './settings.ts'
 
@@ -35,6 +35,7 @@ export class KeyPathDatabase extends Dexie {
   declare attachments: EntityTable<Attachment, 'id'>
   declare blobs: EntityTable<BlobRecord, 'id'>
   declare practiceSessions: EntityTable<PracticeSession, 'id'>
+  declare setlists: EntityTable<Setlist, 'id'>
 
   constructor(name = 'keypath') {
     super(name)
@@ -51,6 +52,10 @@ export class KeyPathDatabase extends Dexie {
       attachments: 'id, songId',
       blobs: 'id',
       practiceSessions: 'id, startedAt, endedAt',
+    })
+    // v3 (modo ensaio): repertórios do dia.
+    this.version(3).stores({
+      setlists: 'id, date, updatedAt',
     })
   }
 }

@@ -121,6 +121,7 @@ describe('ida e volta (ZIP)', () => {
         songs: [],
         attachments: [],
         practiceSessions: [],
+        setlists: [],
       },
     })
   })
@@ -139,11 +140,12 @@ describe('readBackup', () => {
   }
   const json = (value: unknown) => new TextEncoder().encode(JSON.stringify(value))
 
-  it('aceita backup antigo em JSON (formato 1) e migra para o 2', () => {
+  it('aceita backup antigo em JSON (formato 1) e migra até o atual', () => {
     const { file, files } = readBackup(json(v1))
-    expect(file.schemaVersion).toBe(2)
+    expect(file.schemaVersion).toBe(3)
     expect(file.data.declarations).toHaveLength(1)
     expect(file.data.songs).toEqual([])
+    expect(file.data.setlists).toEqual([])
     expect(files.size).toBe(0)
   })
 

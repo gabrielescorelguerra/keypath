@@ -322,6 +322,10 @@ export function PracticePage() {
         subtitle="Sessões de estudo com cronômetro, sugestões do que treinar, metrônomo e seu repertório."
         aside={
           <span className={styles.headerActions}>
+            <Link to={practicePaths.setlists} className="button">
+              <Icon name="checklist" size={16} />
+              Ensaios e cultos
+            </Link>
             <Link to={practicePaths.training} className="button">
               <Icon name="practice" size={16} />
               Treino no teclado

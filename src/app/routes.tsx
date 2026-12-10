@@ -11,6 +11,9 @@ import { SessionPage } from '@/features/pratica/SessionPage'
 import { RepertoirePage } from '@/features/pratica/RepertoirePage'
 import { SongPage } from '@/features/pratica/SongPage'
 import { TrainingPage } from '@/features/pratica/TrainingPage'
+import { SetlistPage } from '@/features/pratica/SetlistPage'
+import { SetlistsPage } from '@/features/pratica/SetlistsPage'
+import { StagePage } from '@/features/pratica/StagePage'
 import { CompetencyPage } from '@/features/competencias/CompetencyPage'
 import { SettingsPage } from '@/features/configuracoes/SettingsPage'
 import { DiagnosisPage } from '@/features/diagnostico/DiagnosisPage'
@@ -38,6 +41,9 @@ export const routes: RouteObject[] = [
       { path: 'pratica/sessoes/:sessionId', element: <SessionPage /> },
       { path: 'pratica/repertorio', element: <RepertoirePage /> },
       { path: 'pratica/treino', element: <TrainingPage /> },
+      { path: 'pratica/ensaios', element: <SetlistsPage /> },
+      { path: 'pratica/ensaios/:setlistId', element: <SetlistPage /> },
+      { path: 'pratica/ensaios/:setlistId/palco', element: <StagePage /> },
       { path: 'pratica/repertorio/:songId', element: <SongPage /> },
       { path: 'diagnostico', element: <DiagnosisPage /> },
       { path: 'configuracoes', element: <SettingsPage /> },

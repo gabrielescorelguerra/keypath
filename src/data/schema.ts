@@ -100,6 +100,25 @@ export const practiceSessionSchema = z.object({
   notes: z.string().default(''),
 })
 
+export const setlistSchema = z.object({
+  id,
+  title: z.string().min(1),
+  date: z.string().nullable().default(null),
+  items: z
+    .array(
+      z.object({
+        songId: id,
+        key: z.string().nullable().default(null),
+        sound: z.string().default(''),
+        note: z.string().default(''),
+      }),
+    )
+    .default([]),
+  notes: z.string().default(''),
+  createdAt: isoDate,
+  updatedAt: isoDate,
+})
+
 export const backupDataSchema = z.object({
   attempts: z.array(attemptSchema),
   declarations: z.array(declarationSchema),
@@ -116,4 +135,5 @@ export const backupDataSchema = z.object({
   songs: z.array(songSchema).default([]),
   attachments: z.array(attachmentSchema).default([]),
   practiceSessions: z.array(practiceSessionSchema).default([]),
+  setlists: z.array(setlistSchema).default([]),
 })

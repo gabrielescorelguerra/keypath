@@ -3,6 +3,8 @@ import type {
   AttachmentKind,
   PracticeSession,
   SessionSong,
+  Setlist,
+  SetlistItem,
   Song,
 } from '@/domain/practice'
 import { db } from './db.ts'
@@ -26,6 +28,7 @@ export async function createSong(input: NewSong, now: Date = new Date()): Promis
     competencies: input.competencies ?? [],
     status: input.status ?? 'learning',
     notes: input.notes ?? '',
+    ...(input.chart ? { chart: input.chart } : {}),
     createdAt: iso(now),
     updatedAt: iso(now),
   }
@@ -191,4 +194,54 @@ export async function endSession(id: string, now: Date = new Date()): Promise<vo
 
 export async function deleteSession(id: string): Promise<void> {
   await db.practiceSessions.delete(id)
+}
+
+// --- Repertório do dia (modo ensaio) -----------------------------------------------
+
+export async function createSetlist(
+  input: { readonly title: string; readonly date?: string | null },
+  now: Date = new Date(),
+): Promise<Setlist> {
+  const setlist: Setlist = {
+    id: crypto.randomUUID(),
+    title: input.title.trim() || 'Ensaio',
+    date: input.date ?? null,
+    items: [],
+    notes: '',
+    createdAt: iso(now),
+    updatedAt: iso(now),
+  }
+  await db.setlists.add(setlist)
+  afterWrite()
+  return setlist
+}
+
+export async function updateSetlist(
+  id: string,
+  patch: Partial<Omit<Setlist, 'id' | 'createdAt'>>,
+  now: Date = new Date(),
+): Promise<void> {
+  await db.setlists.update(id, { ...patch, updatedAt: iso(now) })
+  afterWrite()
+}
+
+export async function deleteSetlist(id: string): Promise<void> {
+  await db.setlists.delete(id)
+}
+
+/**
+ * Altera as músicas da lista lendo a versão salva no momento (não a da tela), para
+ * que edições seguidas e rápidas não se sobrescrevam.
+ */
+export async function changeSetlistItems(
+  id: string,
+  change: (items: readonly SetlistItem[]) => readonly SetlistItem[],
+  now: Date = new Date(),
+): Promise<void> {
+  await db.transaction('rw', db.setlists, async () => {
+    const current = await db.setlists.get(id)
+    if (!current) return
+    await db.setlists.update(id, { items: change(current.items), updatedAt: iso(now) })
+  })
+  afterWrite()
 }

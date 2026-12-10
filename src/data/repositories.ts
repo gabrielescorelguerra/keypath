@@ -1,4 +1,4 @@
-import type { Attachment, PracticeSession, Song } from '@/domain/practice'
+import type { Attachment, PracticeSession, Setlist, Song } from '@/domain/practice'
 import type { Attempt, LessonProgress, UserFacts } from '@/domain/progress'
 import { db } from './db.ts'
 import { DEFAULT_SETTINGS, type Settings } from './settings.ts'
@@ -124,6 +124,7 @@ export async function replaceAllData(
     readonly songs: readonly Song[]
     readonly attachments: readonly Attachment[]
     readonly practiceSessions: readonly PracticeSession[]
+    readonly setlists?: readonly Setlist[]
   },
   files: ReadonlyMap<string, { readonly data: ArrayBuffer; readonly mimeType: string }> = new Map(),
 ): Promise<void> {
@@ -136,6 +137,7 @@ export async function replaceAllData(
     db.attachments,
     db.blobs,
     db.practiceSessions,
+    db.setlists,
   ]
   await db.transaction('rw', tables, async () => {
     await Promise.all(tables.map((table) => table.clear()))
@@ -146,6 +148,7 @@ export async function replaceAllData(
     await db.songs.bulkAdd([...data.songs])
     await db.attachments.bulkAdd([...data.attachments])
     await db.practiceSessions.bulkAdd([...data.practiceSessions])
+    await db.setlists.bulkAdd([...(data.setlists ?? [])])
     await db.blobs.bulkAdd([...files].map(([id, file]) => ({ id, ...file })))
   })
   afterWrite()
