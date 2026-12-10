@@ -1,0 +1,70 @@
+.chart {
+  margin: 0;
+  padding: var(--space-4);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  white-space: pre;
+}
+
+.chart[data-size='lg'] {
+  font-size: var(--text-lg);
+}
+
+.chart[data-size='xl'] {
+  font-size: clamp(1.1rem, 2.4vw, 1.75rem);
+}
+
+.chordLine,
+.inlineChord {
+  color: var(--color-accent-text);
+  font-weight: 700;
+}
+
+.inlineChord::before {
+  content: '[';
+  color: var(--color-text-3);
+  font-weight: 400;
+}
+
+.inlineChord::after {
+  content: ']';
+  color: var(--color-text-3);
+  font-weight: 400;
+}
+
+.lyricLine {
+  color: var(--color-text);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.keyBox {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.keyValue {
+  min-width: 3.5rem;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+}
+
+.editor {
+  width: 100%;
+  min-height: 16rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+}

@@ -69,6 +69,7 @@ export const songSchema = z.object({
   competencies: z.array(z.string()).default([]),
   status: z.enum(['wishlist', 'learning', 'ready', 'repertoire']).default('learning'),
   notes: z.string().default(''),
+  chart: z.string().optional(),
   createdAt: isoDate,
   updatedAt: isoDate,
 })

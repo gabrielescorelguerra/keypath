@@ -12,6 +12,7 @@ import { Loading, PageHeader } from '@/ui/Page'
 import { paths } from '@/ui/paths'
 import { NotFoundPage } from '../NotFoundPage.tsx'
 import { AttachmentView } from './AttachmentView.tsx'
+import { ChartPanel } from './ChartPanel.tsx'
 import { DropZone } from './DropZone.tsx'
 import { describeImport, importFiles } from './importFiles.ts'
 import styles from './Pratica.module.css'
@@ -92,6 +93,13 @@ function SongDetails({ song }: { readonly song: Song }) {
 
       <div className="split">
         <div className={styles.column}>
+          <section aria-labelledby="cifra-titulo">
+            <h2 id="cifra-titulo" className="section-title">
+              Cifra
+            </h2>
+            <ChartPanel key={song.key ?? 'sem-tom'} song={song} />
+          </section>
+
           <section aria-labelledby="anexos">
             <h2 id="anexos" className="section-title">
               Anexos

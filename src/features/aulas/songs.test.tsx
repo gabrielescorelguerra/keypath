@@ -19,8 +19,13 @@ describe('Músicas para aprender', () => {
     )
     expect(within(item).getByRole('link', { name: /Partitura no IMSLP/ })).toBeInTheDocument()
 
-    await user.click(within(item).getByRole('button', { name: 'Adicionar ao repertório' }))
-    expect(await within(item).findByRole('link', { name: /No seu repertório/ })).toBeInTheDocument()
+    // O botão só fica ativo depois que o repertório carrega.
+    const add = within(item).getByRole('button', { name: 'Adicionar ao repertório' })
+    await vi.waitFor(() => expect(add).toBeEnabled())
+    await user.click(add)
+    expect(
+      await within(item).findByRole('link', { name: /No seu repertório/ }, { timeout: 5000 }),
+    ).toBeInTheDocument()
     const [song] = await db.songs.toArray()
     expect(song).toMatchObject({
       title: 'Für Elise',

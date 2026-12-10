@@ -26,6 +26,8 @@ export interface Song {
   readonly competencies: readonly string[]
   readonly status: SongStatus
   readonly notes: string
+  /** Cifra em texto (acordes acima da letra ou [C] no meio da letra). Ausente em músicas antigas. */
+  readonly chart?: string
   readonly createdAt: string
   readonly updatedAt: string
 }
