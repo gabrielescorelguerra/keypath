@@ -132,3 +132,16 @@
   color: var(--color-success);
   font-weight: 600;
 }
+
+.recorder {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.recDot {
+  display: inline-block;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  background: #c0392b;
+}

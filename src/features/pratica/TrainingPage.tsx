@@ -33,6 +33,7 @@ import { useDocumentTitle } from '@/ui/useDocumentTitle'
 import { Keyboard } from '@/ui/music/Keyboard'
 import { MidiMonitor } from '@/ui/music/MidiMonitor'
 import { EarDrill } from './EarDrill.tsx'
+import { RecorderPanel } from './RecorderPanel.tsx'
 import styles from './Treino.module.css'
 
 const KEYS: readonly PitchClass[] = [
@@ -475,6 +476,16 @@ export function TrainingPage() {
         <EarDrill />
         <ChordDrill />
         <ScaleDrill />
+        <section className={`panel ${styles.drill}`} aria-labelledby="gravar-se">
+          <h2 id="gravar-se" className={styles.drillTitle}>
+            Gravar a si mesmo
+          </h2>
+          <p className="muted small">
+            Grave o que você toca, ouça de volta com atenção (tempo, dinâmica, erros) e guarde na
+            música do repertório.
+          </p>
+          <RecorderPanel />
+        </section>
       </div>
     </>
   )

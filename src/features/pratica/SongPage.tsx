@@ -13,6 +13,7 @@ import { paths } from '@/ui/paths'
 import { NotFoundPage } from '../NotFoundPage.tsx'
 import { AttachmentView } from './AttachmentView.tsx'
 import { ChartPanel } from './ChartPanel.tsx'
+import { RecorderPanel } from './RecorderPanel.tsx'
 import { DropZone } from './DropZone.tsx'
 import { describeImport, importFiles } from './importFiles.ts'
 import styles from './Pratica.module.css'
@@ -98,6 +99,13 @@ function SongDetails({ song }: { readonly song: Song }) {
               Cifra
             </h2>
             <ChartPanel key={song.key ?? 'sem-tom'} song={song} />
+          </section>
+
+          <section aria-labelledby="gravar">
+            <h2 id="gravar" className="section-title">
+              Gravar
+            </h2>
+            <RecorderPanel songId={song.id} bpm={song.bpm} />
           </section>
 
           <section aria-labelledby="anexos">

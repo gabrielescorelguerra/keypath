@@ -1,8 +1,17 @@
 import { useEffect, useState } from 'react'
 import { deleteAttachment, getAttachmentBlob } from '@/data'
-import { formatFileSize, parseYouTube, youTubeEmbedUrl, type Attachment } from '@/domain/practice'
+import { audioPlayer } from '@/audio'
+import {
+  decodeMidiFile,
+  formatFileSize,
+  parseYouTube,
+  youTubeEmbedUrl,
+  type Attachment,
+  type RecordedNote,
+} from '@/domain/practice'
 import { Badge } from '@/ui/Badges'
 import { Icon } from '@/ui/Icon'
+import { playNotes } from './playNotes.ts'
 import styles from './Pratica.module.css'
 
 const KIND_LABEL = { pdf: 'PDF', image: 'Imagem', midi: 'MIDI', youtube: 'YouTube' } as const
@@ -27,6 +36,51 @@ function useObjectUrl(attachment: Attachment): string | null {
   return url
 }
 
+/** Tocar um anexo MIDI (gravação ou arquivo importado) pelo som do app. */
+function MidiPlayer({ attachment }: { readonly attachment: Attachment }) {
+  const [notes, setNotes] = useState<readonly RecordedNote[] | null>(null)
+  const [error, setError] = useState<string | null>(null)
+
+  useEffect(() => {
+    let cancelled = false
+    void getAttachmentBlob(attachment).then(async (blob) => {
+      if (!blob || cancelled) return
+      try {
+        const decoded = decodeMidiFile(new Uint8Array(await blob.arrayBuffer()))
+        if (!cancelled) setNotes(decoded)
+      } catch (e) {
+        if (!cancelled) setError(e instanceof Error ? e.message : 'Arquivo MIDI inválido.')
+      }
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [attachment])
+
+  if (error) return <p className="muted small">{error}</p>
+  if (!notes) return null
+  const seconds = notes.length ? Math.max(...notes.map((n) => n.start + n.duration)) : 0
+  return (
+    <span className="row" style={{ justifyContent: 'flex-start' }}>
+      <button
+        type="button"
+        className="button sm"
+        disabled={notes.length === 0}
+        onClick={() => playNotes(notes)}
+      >
+        ▶ Ouvir
+      </button>
+      <button type="button" className="button ghost sm" onClick={() => audioPlayer.stop()}>
+        Parar
+      </button>
+      <span className="muted small">
+        {notes.length} notas · {Math.floor(seconds / 60)}:
+        {String(Math.floor(seconds % 60)).padStart(2, '0')}
+      </span>
+    </span>
+  )
+}
+
 function FileContent({ attachment }: { readonly attachment: Attachment }) {
   const url = useObjectUrl(attachment)
   if (!url) return null
@@ -47,12 +101,7 @@ function FileContent({ attachment }: { readonly attachment: Attachment }) {
           </p>
         </object>
       )}
-      {attachment.kind === 'midi' && (
-        <p className="muted small" style={{ margin: 0 }}>
-          A reprodução de arquivos MIDI chega junto com a integração MIDI. Por enquanto, baixe o
-          arquivo para abrir em outro programa.
-        </p>
-      )}
+      {attachment.kind === 'midi' && <MidiPlayer attachment={attachment} />}
       <span className="row" style={{ justifyContent: 'flex-start' }}>
         <a href={url} target="_blank" rel="noopener noreferrer" className="arrow-link xsmall">
           <Icon name="external" size={14} />
