@@ -5,24 +5,36 @@ import { renderRoute } from '@/test/render.tsx'
 
 beforeEach(resetDatabase)
 
-describe('Início', () => {
-  it('recomenda o primeiro passo, mostra as trilhas e convida ao diagnóstico', async () => {
-    renderRoute('/')
-    const steps = await screen.findByRole('region', { name: 'Próximos passos' })
+describe('Hoje', () => {
+  it('pergunta quanto tempo você tem e monta o programa a partir da próxima aula', async () => {
+    const { user } = renderRoute('/')
     expect(
-      within(steps).getByRole('link', { name: 'Intervalos no teclado e de ouvido' }),
-    ).toHaveAttribute('href', '/aulas/teoria.intervalos-no-teclado-e-de-ouvido')
-    const tracks = screen.getByRole('region', { name: 'Seu nível por área' })
-    expect(within(tracks).getByText('Harmonia')).toBeInTheDocument()
+      await screen.findByRole('heading', { level: 1, name: 'Quanto tempo você tem hoje?' }),
+    ).toBeInTheDocument()
+    const program = screen.getByRole('list', { name: 'Programa da sessão' })
+    expect(within(program).getByText(/Intervalos no teclado e de ouvido/)).toBeInTheDocument()
+    expect(within(program).getAllByRole('listitem')).toHaveLength(4)
+
+    await user.click(screen.getByRole('radio', { name: '60 min' }))
+    expect(
+      within(screen.getByRole('list', { name: 'Programa da sessão' })).getAllByRole('listitem'),
+    ).toHaveLength(5)
+    expect(screen.getByRole('link', { name: /Começar/ })).toHaveAttribute(
+      'href',
+      '/sessao?min=60&passo=1',
+    )
     expect(screen.getByRole('link', { name: 'Fazer o diagnóstico' })).toBeInTheDocument()
   })
 })
 
 describe('navegação', () => {
-  it('menu lateral leva à trilha, e dela à competência', async () => {
+  it('o Atlas leva à área, e dela à competência', async () => {
     const { user } = renderRoute('/')
-    const trackNav = await screen.findByRole('navigation', { name: 'Seu nível por área' })
-    await user.click(within(trackNav).getByRole('link', { name: /^Harmonia/ }))
+    const nav = await screen.findByRole('navigation', { name: 'Principal' })
+    await user.click(within(nav).getByRole('link', { name: 'Atlas' }))
+    await user.click(await screen.findByRole('radio', { name: 'Domínio' }))
+    const levels = await screen.findByRole('region', { name: 'Seu nível por área' })
+    await user.click(within(levels).getByRole('link', { name: /Harmonia/ }))
 
     expect(await screen.findByRole('heading', { level: 1, name: 'Harmonia' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Nível 1 · Iniciante' })).toBeInTheDocument()
@@ -37,11 +49,31 @@ describe('navegação', () => {
     expect(await screen.findByRole('heading', { level: 1, name: 'Tríades' })).toBeInTheDocument()
   })
 
+  it('a tecla / abre a consulta rápida, que mostra verbetes e acordes', async () => {
+    const { user } = renderRoute('/')
+    await screen.findByRole('heading', { level: 1, name: 'Quanto tempo você tem hoje?' })
+    await user.keyboard('/')
+    const search = await screen.findByRole('searchbox', { name: 'Buscar verbete ou acorde' })
+    await user.type(search, 'Cmaj7')
+    expect(await screen.findByText('Acorde')).toBeInTheDocument()
+    await user.clear(search)
+    await user.type(search, 'harmonico')
+    await user.click((await screen.findAllByRole('button', { name: /^Campo harmônico/ }))[0]!)
+    expect(
+      await screen.findByRole('heading', { level: 3, name: 'Campo harmônico' }),
+    ).toBeInTheDocument()
+  })
+
   it('rota desconhecida mostra "não encontrada"', async () => {
     renderRoute('/competencias/nao-existe')
     expect(
       await screen.findByRole('heading', { name: 'Página não encontrada' }),
     ).toBeInTheDocument()
+  })
+
+  it('o endereço antigo de Aprender leva ao Atlas', async () => {
+    renderRoute('/aprender')
+    expect(await screen.findByRole('heading', { level: 1, name: 'Atlas' })).toBeInTheDocument()
   })
 })
 
@@ -85,9 +117,10 @@ describe('Diagnóstico', () => {
       expect(screen.getByRole('checkbox', { name: /Intervalos/ })).toBeChecked()
     })
 
-    await user.click(screen.getByRole('link', { name: 'Início' }))
+    await user.click(screen.getByRole('link', { name: 'Atlas' }))
+    await user.click(await screen.findByRole('radio', { name: 'Domínio' }))
     const tracks = await screen.findByRole('region', { name: 'Seu nível por área' })
-    expect(await within(tracks).findByText('Nível 1 · Iniciante')).toBeInTheDocument()
+    expect(await within(tracks).findByText(/Nível 1 · Iniciante/)).toBeInTheDocument()
   })
 })
 

@@ -1,4 +1,4 @@
-import type { RouteObject } from 'react-router'
+import { Navigate, useLocation, type RouteObject } from 'react-router'
 import { LearnPage } from '@/features/aprender/LearnPage'
 import { ModulePage } from '@/features/aprender/ModulePage'
 import { ConceptPage } from '@/features/biblioteca/ConceptPage'
@@ -17,18 +17,28 @@ import { StagePage } from '@/features/pratica/StagePage'
 import { CompetencyPage } from '@/features/competencias/CompetencyPage'
 import { SettingsPage } from '@/features/configuracoes/SettingsPage'
 import { DiagnosisPage } from '@/features/diagnostico/DiagnosisPage'
-import { HomePage } from '@/features/inicio/HomePage'
 import { NotFoundPage } from '@/features/NotFoundPage'
+import { SessionRunPage } from '@/features/sessao/SessionRunPage'
+import { StartPage } from '@/features/sessao/StartPage'
 import { TrackPage } from '@/features/trilhas/TrackPage'
 import { Layout } from './Layout.tsx'
+
+/** "Aprender" virou o Atlas; links antigos (com ?curso=) continuam funcionando. */
+function ToAtlas() {
+  const { search } = useLocation()
+  return <Navigate to={`/atlas${search}`} replace />
+}
 
 export const routes: RouteObject[] = [
   {
     path: '/',
     element: <Layout />,
     children: [
-      { index: true, element: <HomePage /> },
-      { path: 'aprender', element: <LearnPage /> },
+      { index: true, element: <StartPage /> },
+      { path: 'sessao', element: <SessionRunPage /> },
+      { path: 'atlas', element: <LearnPage /> },
+      { path: 'atlas/:moduleId', element: <ModulePage /> },
+      { path: 'aprender', element: <ToAtlas /> },
       { path: 'aprender/:moduleId', element: <ModulePage /> },
       { path: 'trilhas/:trackId', element: <TrackPage /> },
       { path: 'competencias/:competencyId', element: <CompetencyPage /> },

@@ -1,4 +1,5 @@
 import { screen, within } from '@testing-library/react'
+import { catalog } from '@/content'
 import { loadFacts } from '@/data'
 import { resetDatabase } from '@/test/db.ts'
 import { renderRoute } from '@/test/render.tsx'
@@ -63,15 +64,19 @@ describe('Aula', () => {
     expect(await screen.findByText(/Em andamento · 3\/4/)).toBeInTheDocument()
   })
 
-  it('a aula em andamento passa a ser recomendada no início', async () => {
+  it('a aula em andamento entra no programa da sessão de hoje', async () => {
     const { user } = renderRoute(LESSON)
     await user.click(await screen.findByRole('button', { name: 'Começar a aula →' }))
     await user.click(await screen.findByRole('button', { name: 'Concluí esta parte · próxima →' }))
     await screen.findByRole('heading', { name: /Parte 2 de 4/ })
 
     const nav = screen.getByRole('navigation', { name: 'Principal' })
-    await user.click(within(nav).getByRole('link', { name: 'Início' }))
-    const steps = await screen.findByRole('region', { name: 'Próximos passos' })
-    expect(within(steps).getByText('Continuar aula')).toBeInTheDocument()
+    await user.click(within(nav).getByRole('link', { name: 'Hoje' }))
+    const program = await screen.findByRole('list', { name: 'Programa da sessão' })
+    // A sessão retoma a aula na parte seguinte à concluída.
+    const lesson = catalog.lessonById.get('harmonia.revisao-campo-harmonico-maior')
+    expect(
+      within(program).getByText(`${lesson?.title}: ${lesson?.checkpoints[1]?.title}`),
+    ).toBeInTheDocument()
   })
 })

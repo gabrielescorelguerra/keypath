@@ -104,7 +104,7 @@ export function LessonPage() {
         crumbs={
           module && course
             ? [
-                { label: 'Aprender', to: paths.learn },
+                { label: 'Atlas', to: paths.learn },
                 { label: course.title, to: paths.course(course.id) },
                 { label: module.title, to: paths.module(module.id) },
               ]

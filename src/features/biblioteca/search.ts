@@ -1,4 +1,5 @@
 import MiniSearch from 'minisearch'
+import { catalog } from '@/content'
 import type { Concept } from '@/domain/catalog'
 import { plainText } from '@/ui/markdown/text'
 
@@ -66,3 +67,6 @@ export function createConceptSearch(concepts: readonly Concept[]): ConceptSearch
     },
   }
 }
+
+/** Índice único dos verbetes, usado pela Biblioteca e pela consulta rápida. */
+export const conceptSearch = createConceptSearch(catalog.concepts)

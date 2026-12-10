@@ -1,14 +1,14 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { audioPlayer } from '@/audio'
 import { catalog } from '@/content'
 import type { Exercise, Lesson, MarkdownRoot, QuizExercise } from '@/domain/catalog'
-import { formatChord, matchesChord, tryParseChord, type Chord } from '@/domain/music'
+import { formatChord, matchesChord } from '@/domain/music'
 import { chordPool, drawChords } from '@/domain/practice'
 import { Icon } from '@/ui/Icon'
 import { Markdown } from '@/ui/markdown/Markdown'
-import { ChordBlock } from '@/ui/music/MusicBlocks'
 import { Keyboard } from '@/ui/music/Keyboard'
 import { ListenButton } from '@/ui/music/ListenButton'
+import { ConceptMark } from '@/features/biblioteca/QuickConsult'
 import styles from './shared.module.css'
 
 /* ------------------------------------------------------------------ */
@@ -41,27 +41,6 @@ export function PartBody({
         },
       }}
     />
-  )
-}
-
-function ConceptMark({
-  id,
-  onOpen,
-}: {
-  readonly id: string
-  readonly onOpen: (id: string) => void
-}) {
-  const concept = catalog.conceptById.get(id)
-  if (!concept) return null
-  return (
-    <button type="button" className={styles.conceptMark} onClick={() => onOpen(id)}>
-      <Icon name="library" size={16} />
-      <span>
-        <strong>{concept.title}</strong>
-        <span>{concept.summary}</span>
-      </span>
-      <span className={styles.conceptOpen}>Consultar</span>
-    </button>
   )
 }
 
@@ -210,143 +189,8 @@ function Routine({
   )
 }
 
-/* ------------------------------------------------------------------ */
-/* Consulta (Biblioteca)                                               */
-/* ------------------------------------------------------------------ */
-
-const normalize = (text: string) => text.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
-
-/**
- * Consulta rápida: verbetes da Biblioteca e cifras. Digitar um acorde ("Cmaj7", "F#m")
- * mostra o acorde no teclado, sem sair do que se está fazendo.
- */
-export function Consult({
-  suggestions = [],
-  selected,
-  onSelect,
-  autoFocus = false,
-}: {
-  readonly suggestions?: readonly string[]
-  readonly selected: string | null
-  readonly onSelect: (id: string | null) => void
-  readonly autoFocus?: boolean
-}) {
-  const [query, setQuery] = useState('')
-  const chord = query.trim().length > 0 ? tryParseChord(query.trim()) : null
-  const results = useMemo(() => {
-    const q = normalize(query.trim())
-    if (!q) return []
-    return catalog.concepts.filter((c) =>
-      [c.title, ...c.aliases, c.summary].some((text) => normalize(text).includes(q)),
-    )
-  }, [query])
-
-  if (selected) {
-    return <ConceptView id={selected} onBack={() => onSelect(null)} onConcept={onSelect} />
-  }
-
-  const list = query.trim()
-    ? results
-    : suggestions.flatMap((id) => catalog.conceptById.get(id) ?? [])
-
-  return (
-    <div className={styles.consult}>
-      <label className={styles.search}>
-        <Icon name="search" size={18} />
-        <input
-          type="search"
-          value={query}
-          placeholder="Verbete ou acorde: tríade, Cmaj7…"
-          onChange={(event) => setQuery(event.target.value)}
-          // oxlint-disable-next-line jsx-a11y/no-autofocus -- abrir a consulta é pedir para digitar
-          autoFocus={autoFocus}
-          aria-label="Consultar"
-        />
-      </label>
-      {chord && <ChordLookup chord={chord} />}
-      {!query.trim() && suggestions.length > 0 && (
-        <p className={styles.consultHint}>Citados aqui</p>
-      )}
-      {query.trim() && results.length === 0 && !chord && (
-        <p className={styles.consultHint}>Nada encontrado para “{query}”.</p>
-      )}
-      <ul className={styles.results}>
-        {list.map((concept) => (
-          <li key={concept.id}>
-            <button type="button" onClick={() => onSelect(concept.id)}>
-              <strong>{concept.title}</strong>
-              <span>{concept.summary}</span>
-            </button>
-          </li>
-        ))}
-      </ul>
-      {!query.trim() && (
-        <>
-          <p className={styles.consultHint}>Toda a Biblioteca</p>
-          <ul className={styles.chips}>
-            {catalog.concepts
-              .filter((c) => !suggestions.includes(c.id))
-              .map((concept) => (
-                <li key={concept.id}>
-                  <button type="button" onClick={() => onSelect(concept.id)}>
-                    {concept.title}
-                  </button>
-                </li>
-              ))}
-          </ul>
-        </>
-      )}
-    </div>
-  )
-}
-
-function ChordLookup({ chord }: { readonly chord: Chord }) {
-  return (
-    <div className={styles.chordLookup}>
-      <p className={styles.consultHint}>Acorde</p>
-      <ChordBlock symbol={chord.symbol} />
-    </div>
-  )
-}
-
-export function ConceptView({
-  id,
-  onBack,
-  onConcept,
-}: {
-  readonly id: string
-  readonly onBack?: () => void
-  readonly onConcept: (id: string) => void
-}) {
-  const concept = catalog.conceptById.get(id)
-  if (!concept) return null
-  return (
-    <article className={styles.concept}>
-      {onBack && (
-        <button type="button" className={styles.back} onClick={onBack}>
-          <Icon name="back" size={16} /> Consulta
-        </button>
-      )}
-      <h3 className={styles.conceptTitle}>{concept.title}</h3>
-      <p className={styles.conceptSummary}>{concept.summary}</p>
-      <Markdown root={concept.body} />
-      {concept.related.length > 0 && (
-        <>
-          <p className={styles.consultHint}>Relacionados</p>
-          <ul className={styles.chips}>
-            {concept.related.map((rid) => (
-              <li key={rid}>
-                <button type="button" onClick={() => onConcept(rid)}>
-                  {catalog.conceptById.get(rid)?.title ?? rid}
-                </button>
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
-    </article>
-  )
-}
+export { ConceptView, QuickConsult as Consult } from '@/features/biblioteca/QuickConsult'
+export { Sheet } from '@/ui/Sheet'
 
 /* ------------------------------------------------------------------ */
 /* Prática                                                             */
@@ -465,54 +309,6 @@ export function PracticeStaff({ days }: { readonly days: readonly number[] }) {
         />
       ))}
     </div>
-  )
-}
-
-/** Painel lateral que desliza (consulta, estante, detalhes). */
-export function Sheet({
-  open,
-  title,
-  onClose,
-  children,
-  side = 'right',
-  wide = false,
-}: {
-  readonly open: boolean
-  readonly title: string
-  readonly onClose: () => void
-  readonly children: ReactNode
-  readonly side?: 'right' | 'bottom'
-  readonly wide?: boolean
-}) {
-  useEffect(() => {
-    if (!open) return
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose()
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [open, onClose])
-  return (
-    <>
-      <div className={styles.scrim} data-open={open} onClick={onClose} aria-hidden="true" />
-      <aside
-        className={styles.sheet}
-        data-open={open}
-        data-side={side}
-        data-wide={wide}
-        aria-label={title}
-        aria-hidden={!open}
-        inert={!open}
-      >
-        <header className={styles.sheetHead}>
-          <span>{title}</span>
-          <button type="button" className={styles.close} onClick={onClose} aria-label="Fechar">
-            ×
-          </button>
-        </header>
-        <div className={styles.sheetBody}>{children}</div>
-      </aside>
-    </>
   )
 }
 

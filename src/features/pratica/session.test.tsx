@@ -50,7 +50,7 @@ describe('Sessão de prática', () => {
     )
 
     const nav = screen.getByRole('navigation', { name: 'Principal' })
-    await user.click(within(nav).getByRole('link', { name: /^Prática/ }))
+    await user.click(within(nav).getByRole('link', { name: /^Estúdio/ }))
     expect(await screen.findByText(/1 exercício feito nesta sessão/)).toBeInTheDocument()
 
     await user.selectOptions(await screen.findByRole('combobox', { name: 'Música' }), 'Oceanos')
@@ -69,7 +69,7 @@ describe('Sessão de prática', () => {
 
     await user.click(
       within(screen.getByRole('navigation', { name: 'Você está em' })).getByRole('link', {
-        name: 'Prática',
+        name: 'Estúdio',
       }),
     )
     expect(await screen.findByRole('button', { name: 'Começar sessão' })).toBeInTheDocument()

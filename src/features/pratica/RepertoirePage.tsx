@@ -34,7 +34,7 @@ export function RepertoirePage() {
     <>
       <PageHeader
         title="Repertório"
-        crumbs={[{ label: 'Prática', to: practicePaths.home }]}
+        crumbs={[{ label: 'Estúdio', to: practicePaths.home }]}
         subtitle="Suas músicas, com cifras, partituras, arquivos MIDI e vídeos. Tudo fica só neste dispositivo e entra no backup."
         aside={
           <span className="xsmall faint num">{plural(songs.length, 'música', 'músicas')}</span>

@@ -1,0 +1,380 @@
+/* Sessão guiada: o início ("quanto tempo você tem?") e a sessão em movimentos. */
+
+.roman {
+  font-family: var(--font-display);
+  font-style: italic;
+}
+
+/* --- Início ---------------------------------------------------------- */
+.start {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(var(--space-5), 4vw, var(--space-8));
+  align-items: stretch;
+}
+
+/* A sala: madeira escura com a luz da luminária, e a lembrança da última sessão. */
+.room {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  min-height: 28rem;
+  padding: var(--space-6);
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background:
+    var(--console-grain), radial-gradient(90% 120% at 78% 12%, #c97a3255, transparent 60%),
+    linear-gradient(160deg, #3a2a1e, #1c140e);
+  box-shadow: var(--shadow-raised);
+  color: #f6efe4;
+}
+
+.caption {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  line-height: 1.45;
+}
+
+.week {
+  margin: 0;
+  color: #f6efe4b3;
+  font-size: var(--text-sm);
+}
+
+.weekFigure {
+  color: var(--color-accent);
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-variant-numeric: tabular-nums;
+}
+
+.startPanel {
+  display: grid;
+  justify-items: start;
+  align-content: center;
+  gap: var(--space-4);
+  max-width: 36rem;
+}
+
+.notes {
+  display: grid;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.hello {
+  margin: 0;
+  color: var(--color-text-2);
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+}
+
+.question {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4.4vw, 3.4rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.durations,
+.feelings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.durations button,
+.feelings button {
+  padding: 0.6rem 1.15rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--text-md);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition:
+    background var(--t-fast),
+    border-color var(--t-fast),
+    transform var(--t-fast) var(--ease-spring);
+}
+
+.durations button:hover,
+.feelings button:hover {
+  border-color: var(--color-accent);
+}
+
+.durations button[aria-checked='true'] {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+  transform: scale(1.04);
+}
+
+.feelings button[aria-checked='true'] {
+  border-color: var(--color-olive);
+  background: var(--color-olive-soft);
+  color: var(--color-olive-text);
+  animation: settle var(--t-slow) var(--ease-spring);
+}
+
+.program {
+  width: 100%;
+  margin: var(--space-2) 0;
+  padding: 0;
+  list-style: none;
+}
+
+.program li {
+  display: grid;
+  grid-template-columns: 2.2rem minmax(0, 1fr) auto;
+  gap: var(--space-3);
+  align-items: baseline;
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--color-border);
+  animation: note-in var(--t-base) var(--ease-soft) both;
+}
+
+.program .roman {
+  color: var(--color-accent-text);
+  font-size: var(--text-xl);
+}
+
+.movement strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 500;
+}
+
+.movement span {
+  display: block;
+  color: var(--color-text-2);
+  font-size: var(--text-sm);
+}
+
+.min {
+  color: var(--color-text-3);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+
+.or {
+  margin: 0;
+  color: var(--color-text-2);
+  font-size: var(--text-sm);
+}
+
+/* --- Sessão ---------------------------------------------------------- */
+.session {
+  min-height: 100vh;
+}
+
+.sessionBar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--space-4);
+  align-items: center;
+  padding: var(--space-2) clamp(12px, 3vw, var(--space-6));
+  background: var(--console-grain), var(--console-bg);
+  color: var(--console-text-2);
+}
+
+.quiet {
+  display: inline-flex;
+  gap: var(--space-1);
+  align-items: center;
+  padding: 0.4rem 0.6rem;
+  border-radius: var(--radius-sm);
+  color: inherit;
+  font-size: var(--text-sm);
+  text-decoration: none;
+}
+
+.quiet:hover {
+  background: #ffffff10;
+  color: var(--console-text);
+}
+
+.movements {
+  display: flex;
+  gap: var(--space-1);
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.movements a {
+  display: inline-flex;
+  gap: 6px;
+  align-items: baseline;
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  color: var(--console-text-3);
+  font-size: var(--text-sm);
+  text-decoration: none;
+}
+
+.movements a:hover {
+  color: var(--console-text);
+}
+
+.movements li[data-state='done'] a {
+  color: var(--console-text-2);
+}
+
+.movements li[data-state='done'] .roman {
+  color: var(--color-success);
+}
+
+.movements li[data-state='now'] a {
+  background: var(--console-highlight);
+  color: var(--console-text);
+}
+
+.movements li[data-state='now'] .roman {
+  color: var(--color-accent);
+}
+
+.clock {
+  color: var(--console-text);
+  font-size: var(--text-lg);
+  font-variant-numeric: tabular-nums;
+}
+
+.stage {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: var(--space-7) var(--space-5) 8rem;
+  animation: note-in var(--t-page) var(--ease-soft);
+}
+
+.kicker {
+  margin: 0;
+  color: var(--color-accent-text);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.movTitle {
+  margin: var(--space-2) 0 var(--space-3);
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 400;
+  line-height: 1.08;
+}
+
+.lead {
+  margin: 0 0 var(--space-5);
+  color: var(--color-text-2);
+  font-size: var(--text-md);
+  line-height: 1.6;
+}
+
+.where {
+  margin: 0 0 var(--space-5);
+  color: var(--color-text-2);
+  font-size: var(--text-sm);
+}
+
+.reading {
+  margin-bottom: var(--space-5);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.stageFoot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  align-items: center;
+  justify-content: flex-end;
+  margin-top: var(--space-6);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-border);
+}
+
+.settled {
+  display: inline-flex;
+  gap: var(--space-1);
+  align-items: center;
+  margin: 0;
+  color: var(--color-olive-text);
+  font-weight: 600;
+  animation: settle var(--t-slow) var(--ease-spring);
+}
+
+.feelings {
+  margin: var(--space-3) 0 var(--space-5);
+}
+
+.noteField {
+  display: grid;
+  gap: var(--space-2);
+  color: var(--color-text-2);
+  font-size: var(--text-sm);
+}
+
+.noteField textarea {
+  padding: var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-style: italic;
+  resize: vertical;
+}
+
+.ask {
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right, 0px));
+  bottom: max(18px, env(safe-area-inset-bottom, 0px));
+  z-index: 25;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 50%;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-raised);
+  color: var(--color-olive-text);
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+.ask:hover {
+  box-shadow: var(--shadow-lift);
+}
+
+@media (max-width: 56rem) {
+  .start {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .room {
+    order: 2;
+    min-height: 10rem;
+  }
+
+  .movLabel {
+    display: none;
+  }
+}

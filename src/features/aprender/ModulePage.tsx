@@ -33,7 +33,7 @@ export function ModulePage() {
       <PageHeader
         title={module.title}
         crumbs={[
-          { label: 'Aprender', to: paths.learn },
+          { label: 'Atlas', to: paths.learn },
           { label: course?.title ?? module.course, to: paths.course(module.course) },
         ]}
         subtitle={module.summary}

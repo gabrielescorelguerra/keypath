@@ -28,7 +28,7 @@ export function ConceptPage() {
     <>
       <PageHeader
         title={concept.title}
-        crumbs={[{ label: 'Biblioteca', to: paths.library }]}
+        crumbs={[{ label: 'Consultar', to: paths.library }]}
         subtitle={concept.summary}
       />
 

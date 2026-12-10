@@ -5,9 +5,9 @@ import { renderRoute } from '@/test/render.tsx'
 
 beforeEach(resetDatabase)
 
-describe('Aprender', () => {
-  it('mostra onde estou, a próxima aula e o mapa de um curso por vez', async () => {
-    const { user } = renderRoute('/aprender')
+describe('Atlas', () => {
+  it('mostra onde estou, a próxima aula e o mapa de todos os cursos', async () => {
+    const { user } = renderRoute('/atlas')
     const where = await screen.findByRole('region', { name: 'Intervalos' })
     expect(within(where).getByText('Próxima aula')).toBeInTheDocument()
     expect(within(where).getByRole('link', { name: /Começar/ })).toHaveAttribute(
@@ -15,14 +15,18 @@ describe('Aprender', () => {
       '/aulas/teoria.intervalos-no-teclado-e-de-ouvido',
     )
 
-    const tabs = screen.getByRole('tablist', { name: 'Cursos' })
-    expect(within(tabs).getByRole('tab', { name: 'Fundamentos' })).toHaveAttribute(
-      'aria-selected',
-      'true',
+    const lane = screen.getByRole('region', { name: 'Timbres e sound design' })
+    expect(within(lane).getByRole('link', { name: /^Fundamentos de síntese/ })).toHaveAttribute(
+      'href',
+      '/atlas/timbres.sintese',
     )
-    await user.click(within(tabs).getByRole('tab', { name: 'Timbres e sound design' }))
-    const map = screen.getByRole('list', { name: 'Módulos de Timbres e sound design' })
-    expect(within(map).getByRole('link', { name: 'Fundamentos de síntese' })).toBeInTheDocument()
+    const here = screen.getByText('você está aqui').closest('a')
+    expect(here).toHaveAttribute('href', '/atlas/fundamentos.intervalos')
+
+    await user.click(screen.getByRole('radio', { name: 'Domínio' }))
+    expect(screen.getByRole('radio', { name: 'Domínio' })).toHaveAttribute('aria-checked', 'true')
+    expect(within(lane).getAllByRole('link', { name: /% dominado/ }).length).toBeGreaterThan(0)
+    expect(screen.getByRole('link', { name: 'Marcar o que já sei' })).toBeInTheDocument()
   })
 
   it('define um objetivo e mostra o caminho até ele', async () => {

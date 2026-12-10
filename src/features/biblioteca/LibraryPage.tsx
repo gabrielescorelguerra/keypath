@@ -6,9 +6,7 @@ import { Icon } from '@/ui/Icon'
 import { PageHeader } from '@/ui/Page'
 import { paths } from '@/ui/paths'
 import styles from './Library.module.css'
-import { createConceptSearch } from './search.ts'
-
-const conceptSearch = createConceptSearch(catalog.concepts)
+import { conceptSearch } from './search.ts'
 
 function ConceptItem({ concept }: { readonly concept: Concept }) {
   return (
@@ -47,9 +45,9 @@ export function LibraryPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Consulta livre"
-        title="Biblioteca"
-        subtitle="Acordes, escalas, harmonia e teoria — a mesma fonte usada nas aulas."
+        eyebrow="Biblioteca"
+        title="Consultar"
+        subtitle="Acordes, escalas, harmonia e teoria — a mesma fonte usada nas aulas. De qualquer página, a tecla / abre a consulta rápida."
         aside={<span className="xsmall faint num">{catalog.concepts.length} verbetes</span>}
       />
 

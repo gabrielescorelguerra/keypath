@@ -1,32 +1,28 @@
 import { NavLink, Outlet, ScrollRestoration, useLocation } from 'react-router'
-import { catalog } from '@/content'
 import { useActiveSession } from '@/data'
 import { useMidi } from '@/input'
-import { LevelMeter } from '@/ui/Badges'
-import { emptyLevels } from '@/ui/labels'
 import { BrandMark, Icon, type IconName } from '@/ui/Icon'
+import { useConsult } from './consult.ts'
+import { ConsultLayer } from './ConsultLayer.tsx'
 import styles from './Layout.module.css'
-import { useProgress } from './progress.ts'
 import { MidiBridge } from './MidiBridge.tsx'
 import { ProgressProvider } from './ProgressProvider.tsx'
 
 const NAV: readonly { to: string; label: string; icon: IconName; end: boolean }[] = [
-  { to: '/', label: 'Início', icon: 'home', end: true },
-  { to: '/aprender', label: 'Aprender', icon: 'book', end: false },
-  { to: '/biblioteca', label: 'Biblioteca', icon: 'library', end: false },
-  { to: '/pratica', label: 'Prática', icon: 'practice', end: false },
-  { to: '/diagnostico', label: 'O que já sei', icon: 'checklist', end: false },
-  { to: '/configuracoes', label: 'Configurações', icon: 'settings', end: false },
+  { to: '/', label: 'Hoje', icon: 'home', end: true },
+  { to: '/atlas', label: 'Atlas', icon: 'book', end: false },
+  { to: '/pratica', label: 'Estúdio', icon: 'practice', end: false },
+  { to: '/biblioteca', label: 'Consultar', icon: 'library', end: false },
+  { to: '/configuracoes', label: 'Ajustes', icon: 'settings', end: false },
 ]
 
 const navClass = ({ isActive }: { isActive: boolean }) =>
   isActive ? `${styles.link} ${styles.active}` : styles.link
 
 function Sidebar() {
-  const progress = useProgress()
   const activeSession = useActiveSession()
   const midi = useMidi()
-  const tracks = catalog.tracks.filter((t) => catalog.competenciesByTrack.get(t.id)?.length)
+  const consult = useConsult()
 
   return (
     <aside className={styles.sidebar}>
@@ -60,40 +56,20 @@ function Sidebar() {
         </NavLink>
       )}
 
-      {tracks.length > 0 && (
-        <nav aria-label="Seu nível por área" className={styles.tracks}>
-          <span className={styles.navTitle}>Seu nível por área</span>
-          {tracks.map((track) => {
-            const state = progress?.snapshot.tracks.get(track.id)
-            const next =
-              state?.next && state.next.total > 0 ? state.next.satisfied / state.next.total : 0
-            return (
-              <NavLink key={track.id} to={`/trilhas/${track.id}`} className={navClass}>
-                <span className={styles.trackName}>{track.name}</span>
-                <span className="visually-hidden">, nível {state?.level ?? 0}</span>
-                <span className={styles.trackMeter} aria-hidden="true">
-                  <LevelMeter
-                    level={state?.level ?? 0}
-                    next={next}
-                    label=""
-                    size="sm"
-                    empty={emptyLevels(track.id)}
-                  />
-                </span>
-              </NavLink>
-            )
-          })}
-        </nav>
-      )}
+      <button type="button" className={styles.quick} onClick={() => consult()}>
+        <Icon name="search" className={styles.icon} />
+        <span>Consulta rápida</span>
+        <kbd className={styles.kbd}>/</kbd>
+      </button>
     </aside>
   )
 }
 
 /** Conteúdo com animação de entrada a cada troca de página. */
-function Main() {
+function Main({ focus }: { readonly focus: boolean }) {
   const location = useLocation()
   return (
-    <main className={styles.main}>
+    <main className={styles.main} data-focus={focus}>
       <div key={location.pathname} className={`${styles.content} page-enter`}>
         <Outlet />
       </div>
@@ -102,14 +78,18 @@ function Main() {
 }
 
 export function Layout() {
+  // A sessão guiada ocupa a tela toda: sem menu, só o programa e o relógio.
+  const focus = useLocation().pathname === '/sessao'
   return (
     <ProgressProvider>
-      <MidiBridge />
-      <div className={styles.shell}>
-        <Sidebar />
-        <Main />
-      </div>
-      <ScrollRestoration />
+      <ConsultLayer>
+        <MidiBridge />
+        <div className={styles.shell} data-focus={focus}>
+          {!focus && <Sidebar />}
+          <Main focus={focus} />
+        </div>
+        <ScrollRestoration />
+      </ConsultLayer>
     </ProgressProvider>
   )
 }

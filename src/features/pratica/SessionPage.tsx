@@ -28,7 +28,7 @@ function Summary({ session }: { readonly session: PracticeSession }) {
     <>
       <PageHeader
         title={`Sessão de ${formatDateTime(session.startedAt)}`}
-        crumbs={[{ label: 'Prática', to: practicePaths.home }]}
+        crumbs={[{ label: 'Estúdio', to: practicePaths.home }]}
         subtitle={[
           duration === null ? 'Em andamento' : `Duração: ${formatDuration(duration)}`,
           session.focus && `Foco: ${session.focus}`,

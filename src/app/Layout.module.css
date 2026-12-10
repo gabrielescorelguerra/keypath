@@ -47,14 +47,40 @@
   letter-spacing: -0.015em;
 }
 
-.nav,
-.tracks {
+.nav {
   display: grid;
   gap: 2px;
 }
 
-.tracks {
-  margin-top: var(--space-7);
+/* Consulta rápida: abre o painel de verbetes e acordes por cima de qualquer página. */
+.quick {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 2.25rem;
+  margin-top: auto;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--console-line);
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--console-text-2);
+  font: inherit;
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.quick:hover {
+  color: var(--console-active);
+  background: rgb(255 236 210 / 0.035);
+}
+
+.kbd {
+  margin-left: auto;
+  padding: 0 0.4em;
+  border: 1px solid var(--console-line);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
 }
 
 .midi {
@@ -81,13 +107,6 @@
   flex: none;
   border-radius: 50%;
   background: var(--color-success);
-}
-
-.navTitle {
-  padding: 0 var(--space-2) var(--space-2);
-  font-size: var(--text-sm);
-  font-weight: 500;
-  color: var(--console-text-3);
 }
 
 .link {
@@ -164,18 +183,6 @@
   animation: pulse 1.6s var(--ease) infinite;
 }
 
-.trackName {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.trackMeter {
-  display: inline-flex;
-}
-
 /* ---------- Conteúdo ---------- */
 .main {
   min-width: 0;
@@ -185,6 +192,19 @@
 .content {
   max-width: var(--content-width);
   margin: 0 auto;
+}
+
+/* Modo foco (sessão guiada): sem menu e sem margens; a sessão desenha a própria barra. */
+.shell[data-focus='true'] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.main[data-focus='true'] {
+  padding: 0;
+}
+
+.main[data-focus='true'] .content {
+  max-width: none;
 }
 
 /* ---------- Celular ---------- */
@@ -213,18 +233,23 @@
   }
 
   .brandName,
-  .navTitle,
-  .trackMeter,
-  .midi span:last-child {
+  .midi span:last-child,
+  .quick span,
+  .kbd {
     display: none;
+  }
+
+  .quick {
+    flex: none;
+    margin: 0 0 0 auto;
+    border: 0;
   }
 
   .midi {
     margin: 0 var(--space-2);
   }
 
-  .nav,
-  .tracks {
+  .nav {
     display: flex;
     margin: 0;
   }

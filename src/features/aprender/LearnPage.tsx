@@ -2,66 +2,69 @@ import { Link, useSearchParams } from 'react-router'
 import { useProgress } from '@/app/progress'
 import { catalog } from '@/content'
 import { DEFAULT_SETTINGS, updateSettings, useSettings } from '@/data'
-import type { Course } from '@/domain/catalog'
-import { learningOverview, pathToGoal, type StudyMap } from '@/domain/progress'
+import {
+  learningOverview,
+  pathToGoal,
+  type ProgressSnapshot,
+  type StudyMap,
+} from '@/domain/progress'
+import { LevelMeter } from '@/ui/Badges'
 import { Icon } from '@/ui/Icon'
-import { formatMinutes, STUDY_STATUS } from '@/ui/labels'
+import { emptyLevels, formatMinutes, levelName, trackLevelLabel } from '@/ui/labels'
 import { KeyRule, Measures } from '@/ui/Notation'
 import { Loading } from '@/ui/Page'
 import { paths } from '@/ui/paths'
 import { useDocumentTitle } from '@/ui/useDocumentTitle'
+import atlasStyles from './Atlas.module.css'
+import { AtlasMap, type Lens } from './AtlasMap.tsx'
 import styles from './Learn.module.css'
 
-function StatusText({ status }: { readonly status: keyof typeof STUDY_STATUS }) {
-  const { label, tone } = STUDY_STATUS[status]
-  return (
-    <span className="status" data-tone={tone}>
-      {label}
-    </span>
-  )
-}
+const LENSES: readonly (readonly [Lens, string])[] = [
+  ['percurso', 'Percurso'],
+  ['dominio', 'Domínio'],
+]
 
-/** O mapa de um curso: módulos em sequência, ligados por uma linha, cada um com seu estado. */
-function CourseMap({ course, map }: { readonly course: Course; readonly map: StudyMap }) {
+/** Lente Domínio: o quanto você já domina em cada área, e o atalho para o diagnóstico. */
+function TrackLevels({ snapshot }: { readonly snapshot: ProgressSnapshot }) {
+  const tracks = catalog.tracks.filter((t) => catalog.competenciesByTrack.get(t.id)?.length)
   return (
-    <ol className={styles.path} aria-label={`Módulos de ${course.title}`}>
-      {course.modules.map((module, index) => {
-        const state = map.modules.get(module.id)
-        const status = state?.status ?? 'new'
-        const missing = (state?.missingModules ?? [])
-          .map((id) => catalog.moduleById.get(id)?.title ?? id)
-          .join(', ')
-        return (
-          <li key={module.id} className={styles.step} data-status={status}>
-            <span className={styles.node} aria-hidden="true" />
-            <span className={styles.stepNumber} aria-hidden="true">
-              {index + 1}
-            </span>
-            <div className={styles.stepMain}>
-              <Link to={paths.module(module.id)} className={`plain ${styles.stepTitle}`}>
-                {module.title}
-              </Link>
-              <p className={styles.stepSummary}>{module.summary}</p>
-              {status === 'advanced' && missing && (
-                <p className={styles.stepNote}>Recomendado antes: {missing}</p>
-              )}
-            </div>
-            <div className={styles.stepSide}>
-              <StatusText status={status} />
-              <span className={styles.stepFacts}>
-                <span>Nível {module.level}</span>
-                <span>
-                  {module.lessons.length > 0
-                    ? `${state?.lessonsCompleted ?? 0} de ${module.lessons.length} ${module.lessons.length === 1 ? 'aula' : 'aulas'}`
-                    : `${module.upcoming.length} ${module.upcoming.length === 1 ? 'tópico' : 'tópicos'}`}
-                  {module.estimatedMinutes ? ` · ${formatMinutes(module.estimatedMinutes)}` : ''}
+    <section aria-labelledby="nivel-por-area">
+      <h3 id="nivel-por-area" className="visually-hidden">
+        Seu nível por área
+      </h3>
+      <ul className={atlasStyles.areas}>
+        {tracks.map((track) => {
+          const state = snapshot.tracks.get(track.id)
+          const next = state?.next
+          const fraction = next && next.total > 0 ? next.satisfied / next.total : 0
+          return (
+            <li key={track.id}>
+              <Link to={paths.track(track.id)} className={`plain ${atlasStyles.area}`}>
+                <LevelMeter
+                  level={state?.level ?? 0}
+                  next={fraction}
+                  size="sm"
+                  label={`Nível ${state?.level ?? 0} de 5 em ${track.name}`}
+                  empty={emptyLevels(track.id)}
+                />
+                <span className={atlasStyles.areaText}>
+                  <strong>{track.name}</strong>
+                  <span>
+                    {trackLevelLabel(state?.level ?? 0)}
+                    {next && next.total > 0
+                      ? ` · ${next.satisfied} de ${next.total} rumo ao ${levelName(next.level).toLowerCase()}`
+                      : ''}
+                  </span>
                 </span>
-              </span>
-            </div>
-          </li>
-        )
-      })}
-    </ol>
+              </Link>
+            </li>
+          )
+        })}
+      </ul>
+      <p className={atlasStyles.legend}>
+        Já sabe parte do conteúdo? <Link to={paths.diagnosis}>Marcar o que já sei</Link>
+      </p>
+    </section>
   )
 }
 
@@ -144,7 +147,7 @@ function Goals({ map }: { readonly map: StudyMap }) {
 }
 
 export function LearnPage() {
-  useDocumentTitle('Aprender')
+  useDocumentTitle('Atlas')
   const progress = useProgress()
   const [params, setParams] = useSearchParams()
   if (!progress) return <Loading />
@@ -158,13 +161,12 @@ export function LearnPage() {
   const nextLesson = overview.nextLesson ? catalog.lessonById.get(overview.nextLesson) : undefined
   const nextState = nextLesson ? snapshot.lessons.get(nextLesson.id) : undefined
   const moduleState = currentModule ? map.modules.get(currentModule.id) : undefined
-  const selectedCourse =
-    catalog.courseById.get(params.get('curso') ?? '') ?? currentCourse ?? catalog.courses[0]
+  const lens: Lens = params.get('lente') === 'dominio' ? 'dominio' : 'percurso'
   const toReview = [...map.lessons].filter(([, s]) => s === 'review').map(([id]) => id)
 
   return (
     <div className={styles.page}>
-      <h1 className="visually-hidden">Aprender</h1>
+      <h1 className="visually-hidden">Atlas</h1>
 
       {currentModule && currentCourse && (
         <section className={styles.masthead} aria-labelledby="onde-estou">
@@ -211,6 +213,64 @@ export function LearnPage() {
 
       <KeyRule />
 
+      <section aria-labelledby="atlas">
+        <div className={atlasStyles.head}>
+          <div>
+            <h2 id="atlas" className={atlasStyles.title}>
+              Atlas
+            </h2>
+            <p className={atlasStyles.hint}>
+              Cada cartão é um módulo, com suas aulas, verbetes, prática e músicas. As linhas
+              mostram o que abre o quê. Clique num cartão para abrir o módulo.
+            </p>
+          </div>
+          <div className={atlasStyles.lens} role="radiogroup" aria-label="Lente do mapa">
+            {LENSES.map(([id, label]) => (
+              <button
+                key={id}
+                type="button"
+                role="radio"
+                aria-checked={lens === id}
+                onClick={() =>
+                  setParams(
+                    (current) => {
+                      const next = new URLSearchParams(current)
+                      if (id === 'dominio') next.set('lente', id)
+                      else next.delete('lente')
+                      return next
+                    },
+                    { replace: true },
+                  )
+                }
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        </div>
+        <AtlasMap
+          map={map}
+          snapshot={snapshot}
+          lens={lens}
+          here={currentModule?.id ?? null}
+          highlight={params.get('curso')}
+        />
+        {lens === 'percurso' ? (
+          <p className={atlasStyles.legend}>
+            <i data-k="done" /> concluído <i data-k="now" /> em andamento <i /> disponível{' '}
+            <i data-k="far" /> pede outro módulo antes
+          </p>
+        ) : (
+          <>
+            <p className={atlasStyles.legend}>
+              <i data-k="bar" /> a parte verde é o quanto você já domina das competências de cada
+              módulo.
+            </p>
+            <TrackLevels snapshot={snapshot} />
+          </>
+        )}
+      </section>
+
       <div className={styles.columns}>
         <section className={styles.journey} aria-labelledby="percurso">
           <h2 id="percurso" className={styles.columnTitle}>
@@ -246,41 +306,6 @@ export function LearnPage() {
           )}
         </section>
       </div>
-
-      {selectedCourse && (
-        <section className={styles.map} aria-labelledby="mapa">
-          <div className={styles.mapHead}>
-            <h2 id="mapa" className={styles.mapTitle}>
-              Mapa de estudo
-            </h2>
-            <div className={styles.tabs} role="tablist" aria-label="Cursos">
-              {catalog.courses.map((course) => (
-                <button
-                  key={course.id}
-                  type="button"
-                  role="tab"
-                  id={`tab-${course.id}`}
-                  aria-selected={course === selectedCourse}
-                  aria-controls="curso-atual"
-                  className={styles.tab}
-                  onClick={() => setParams({ curso: course.id }, { replace: true })}
-                >
-                  {course.title}
-                </button>
-              ))}
-            </div>
-          </div>
-          <div id="curso-atual" role="tabpanel" aria-labelledby={`tab-${selectedCourse.id}`}>
-            <p className={styles.courseSummary}>{selectedCourse.summary}</p>
-            <p className={styles.howTo}>
-              <strong>Como funciona:</strong> cada curso tem <em>módulos</em>; cada módulo tem{' '}
-              <em>aulas</em> em ordem; cada aula é dividida em partes curtas e termina com{' '}
-              <em>prática</em> no teclado. Clique num módulo para ver as aulas dele.
-            </p>
-            <CourseMap course={selectedCourse} map={map} />
-          </div>
-        </section>
-      )}
     </div>
   )
 }

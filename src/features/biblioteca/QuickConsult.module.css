@@ -1,0 +1,170 @@
+/* Consulta */
+.consult {
+  display: grid;
+  gap: var(--space-3);
+}
+.search {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text-3);
+}
+.search:focus-within {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-accent-soft);
+}
+.search input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.7rem 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--text-md);
+}
+.consultHint {
+  margin: var(--space-2) 0 0;
+  color: var(--color-text-3);
+  font-size: var(--text-sm);
+}
+.results {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.results button {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  padding: var(--space-3) var(--space-2);
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.results button:hover {
+  background: var(--color-hover);
+}
+.results strong {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 500;
+}
+.results span {
+  color: var(--color-text-2);
+  font-size: var(--text-sm);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.chips button {
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+.chips button:hover {
+  border-color: var(--color-olive);
+  background: var(--color-olive-soft);
+}
+.chordLookup {
+  animation: note-in var(--t-base) var(--ease-soft);
+}
+.concept {
+  animation: note-in var(--t-base) var(--ease-soft);
+}
+.back {
+  display: inline-flex;
+  gap: var(--space-1);
+  align-items: center;
+  margin-bottom: var(--space-3);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-2);
+  font: inherit;
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+.conceptTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 500;
+}
+.conceptSummary {
+  margin: var(--space-2) 0 var(--space-4);
+  color: var(--color-text-2);
+  font-size: var(--text-md);
+}
+
+.pageLink {
+  display: inline-block;
+  margin-top: var(--space-4);
+}
+
+/* Verbete citado na aula: um marcador que abre a consulta ao lado. */
+.conceptMark {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: var(--space-3);
+  align-items: start;
+  width: 100%;
+  margin: var(--space-4) 0;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-olive);
+  border-radius: var(--radius-sm) var(--radius-md) var(--radius-md) var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    box-shadow var(--t-fast) var(--ease-soft),
+    transform var(--t-fast) var(--ease-soft);
+}
+.conceptMark:hover {
+  box-shadow: var(--shadow-raised);
+  transform: translateY(-1px);
+}
+.conceptMark svg {
+  margin-top: 3px;
+  color: var(--color-olive-text);
+}
+.conceptMark strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 500;
+}
+.conceptMark span span {
+  display: block;
+  color: var(--color-text-2);
+  font-size: var(--text-sm);
+}
+.conceptOpen {
+  align-self: center;
+  color: var(--color-olive-text);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}

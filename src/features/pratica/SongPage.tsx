@@ -68,7 +68,7 @@ function SongDetails({ song }: { readonly song: Song }) {
       <PageHeader
         title={song.title}
         crumbs={[
-          { label: 'Prática', to: practicePaths.home },
+          { label: 'Estúdio', to: practicePaths.home },
           { label: 'Repertório', to: practicePaths.repertoire },
         ]}
         subtitle={song.artist ?? undefined}

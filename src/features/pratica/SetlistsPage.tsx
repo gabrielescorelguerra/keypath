@@ -22,7 +22,7 @@ export function SetlistsPage() {
     <>
       <PageHeader
         title="Ensaios e cultos"
-        crumbs={[{ label: 'Prática', to: practicePaths.home }]}
+        crumbs={[{ label: 'Estúdio', to: practicePaths.home }]}
         subtitle="Monte a lista de músicas do dia, com o tom, o timbre e a transição de cada uma, e toque no modo palco."
       />
       <form

@@ -154,7 +154,7 @@ function SetlistEditor({ setlist }: { readonly setlist: Setlist }) {
       <PageHeader
         title={setlist.title}
         crumbs={[
-          { label: 'Prática', to: practicePaths.home },
+          { label: 'Estúdio', to: practicePaths.home },
           { label: 'Ensaios e cultos', to: practicePaths.setlists },
         ]}
         aside={

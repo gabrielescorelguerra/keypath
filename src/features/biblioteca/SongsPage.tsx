@@ -45,7 +45,7 @@ export function SongsPage() {
   return (
     <>
       <PageHeader
-        crumbs={[{ label: 'Biblioteca', to: paths.library }]}
+        crumbs={[{ label: 'Consultar', to: paths.library }]}
         title="Músicas para aprender"
         subtitle="As gravações sugeridas nas aulas, cada uma com o que observar ou tocar nela."
         aside={<span className="xsmall faint num">{total} músicas</span>}

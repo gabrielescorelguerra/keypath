@@ -1,8 +1,8 @@
 export const paths = {
   home: '/',
-  learn: '/aprender',
-  course: (id: string) => `/aprender?curso=${id}`,
-  module: (id: string) => `/aprender/${id}`,
+  learn: '/atlas',
+  course: (id: string) => `/atlas?curso=${id}`,
+  module: (id: string) => `/atlas/${id}`,
   track: (id: string) => `/trilhas/${id}`,
   competency: (id: string) => `/competencias/${id}`,
   lesson: (id: string, checkpoint?: string) =>

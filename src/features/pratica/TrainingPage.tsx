@@ -95,7 +95,7 @@ interface Round {
 }
 
 /** Desafio de acordes: aparece uma cifra, você toca (MIDI) ou marca as teclas (tela). */
-function ChordDrill() {
+export function ChordDrill() {
   const naming = useNaming()
   const midi = useMidi()
   const { player } = useAudio()
@@ -468,7 +468,7 @@ export function TrainingPage() {
     <>
       <PageHeader
         title="Treino no teclado"
-        crumbs={[{ label: 'Prática', to: '/pratica' }]}
+        crumbs={[{ label: 'Estúdio', to: '/pratica' }]}
         subtitle="Tirar de ouvido, acordes e escalas conferidos na hora pelo app — tocando no teclado MIDI ou clicando na tela."
       />
       <div className={styles.page}>

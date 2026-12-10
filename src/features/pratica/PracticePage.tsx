@@ -317,9 +317,9 @@ export function PracticePage() {
   return (
     <>
       <PageHeader
-        eyebrow="Estúdio"
-        title="Prática"
-        subtitle="Sessões de estudo com cronômetro, sugestões do que treinar, metrônomo e seu repertório."
+        eyebrow="Prática livre"
+        title="Estúdio"
+        subtitle="Tocar sem roteiro: sessão com cronômetro, sugestões do que treinar, metrônomo, treino no teclado e seu repertório."
         aside={
           <span className={styles.headerActions}>
             <Link to={practicePaths.setlists} className="button">
