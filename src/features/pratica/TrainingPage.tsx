@@ -32,6 +32,7 @@ import { paths } from '@/ui/paths'
 import { useDocumentTitle } from '@/ui/useDocumentTitle'
 import { Keyboard } from '@/ui/music/Keyboard'
 import { MidiMonitor } from '@/ui/music/MidiMonitor'
+import { EarDrill } from './EarDrill.tsx'
 import styles from './Treino.module.css'
 
 const KEYS: readonly PitchClass[] = [
@@ -467,10 +468,11 @@ export function TrainingPage() {
       <PageHeader
         title="Treino no teclado"
         crumbs={[{ label: 'Prática', to: '/pratica' }]}
-        subtitle="Acordes e escalas conferidos na hora pelo app — tocando no teclado MIDI ou clicando na tela."
+        subtitle="Tirar de ouvido, acordes e escalas conferidos na hora pelo app — tocando no teclado MIDI ou clicando na tela."
       />
       <div className={styles.page}>
         <Connection />
+        <EarDrill />
         <ChordDrill />
         <ScaleDrill />
       </div>

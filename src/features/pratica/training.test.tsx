@@ -47,4 +47,29 @@ describe('Treino no teclado (sem MIDI, clicando na tela)', () => {
         .filter((li) => li.dataset.state === 'done'),
     ).toHaveLength(2)
   })
+
+  it('tirar de ouvido: intervalo respondido clicando na tecla', async () => {
+    vi.spyOn(Math, 'random').mockReturnValue(0) // Dó + 2ª maior
+    const { user } = renderRoute('/pratica/treino')
+    const drill = await screen.findByRole('region', { name: 'Tirar de ouvido' })
+    await user.click(within(drill).getByRole('button', { name: 'Começar' }))
+    expect(within(drill).getByText('Primeira nota: C.')).toBeInTheDocument()
+
+    await user.click(key(drill, 64))
+    expect(within(drill).getByRole('status')).toHaveTextContent('não é. Ouça de novo.')
+    await user.click(key(drill, 62))
+    expect(within(drill).getByRole('status')).toHaveTextContent('✓ Certo!')
+    expect(within(drill).getByLabelText('Placar')).toHaveTextContent('0 de 1 de primeira')
+  })
+
+  it('tirar de ouvido: acorde marcado e conferido', async () => {
+    vi.spyOn(Math, 'random').mockReturnValue(0) // Dó maior
+    const { user } = renderRoute('/pratica/treino')
+    const drill = await screen.findByRole('region', { name: 'Tirar de ouvido' })
+    await user.selectOptions(within(drill).getByRole('combobox', { name: 'O que ouvir' }), 'chord')
+    await user.click(within(drill).getByRole('button', { name: 'Começar' }))
+    for (const m of [60, 64, 67]) await user.click(key(drill, m))
+    await user.click(within(drill).getByRole('button', { name: 'Conferir' }))
+    expect(within(drill).getByRole('status')).toHaveTextContent('Certo de primeira')
+  })
 })
