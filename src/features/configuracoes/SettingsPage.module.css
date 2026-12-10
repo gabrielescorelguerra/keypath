@@ -136,3 +136,17 @@
   gap: var(--space-2);
   font-size: var(--text-sm);
 }
+
+.offlineRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+}
+
+.offlineRow > div {
+  flex: 1 1 16rem;
+}

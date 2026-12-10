@@ -25,6 +25,8 @@ export interface AudioPlayer {
   /** Começa uma nota sustentada (teclado MIDI): soa até `noteOff`. */
   noteOn(midi: number, velocity?: number): void
   noteOff(midi: number): void
+  /** Carrega o som de piano agora (para ficar guardado e funcionar sem internet). */
+  preload(): Promise<boolean>
 }
 
 /** Atraso (s) entre o pedido e o primeiro som; a animação do teclado usa o mesmo valor. */
@@ -37,6 +39,7 @@ class WebAudioPlayer implements AudioPlayer {
   private master: GainNode | null = null
   private piano: Piano | null = null
   private pianoReady = false
+  private pianoLoading: Promise<boolean> | null = null
   private volume = 0.8
   private synthVoices = new Set<OscillatorNode>()
   /** Notas abertas por noteOn, com a função que as encerra. */
@@ -57,10 +60,11 @@ class WebAudioPlayer implements AudioPlayer {
 
   private loadPiano(context: AudioContext, destination: AudioNode) {
     // A biblioteca só é baixada no primeiro toque (deixa a abertura do app mais leve).
-    import('smplr').then(
+    this.pianoLoading = import('smplr').then(
       ({ SplendidGrandPiano: createPiano }) => this.startPiano(createPiano, context, destination),
       () => {
         this.piano = null
+        return false
       },
     )
   }
@@ -69,7 +73,7 @@ class WebAudioPlayer implements AudioPlayer {
     createPiano: typeof SplendidGrandPiano,
     context: AudioContext,
     destination: AudioNode,
-  ) {
+  ): Promise<boolean> {
     try {
       const piano = createPiano(context, {
         destination,
@@ -81,17 +85,25 @@ class WebAudioPlayer implements AudioPlayer {
         },
       })
       this.piano = piano
-      piano.load.then(
+      return piano.load.then(
         () => {
           this.pianoReady = true
+          return true
         },
         () => {
           this.piano = null
+          return false
         },
       )
     } catch {
       this.piano = null
+      return Promise.resolve(false)
     }
+  }
+
+  async preload(): Promise<boolean> {
+    if (!this.ensureContext()) return false
+    return (await this.pianoLoading) ?? false
   }
 
   private playNotes(midis: readonly number[], time: number, seconds: number) {

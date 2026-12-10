@@ -193,7 +193,6 @@ A ordem de prioridade é:
 - Objetivos pessoais na recomendação.
 - Outras trilhas e estilos.
 - Partitura.
-- PWA e uso offline.
 - Sincronização entre dispositivos.
 
 ## 7. Fora de escopo

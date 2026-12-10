@@ -109,7 +109,7 @@ O código de `domain/` e `scripts/` usa extensão `.ts` explícita nos imports r
 
 - `src/audio/player.ts` implementa a interface `AudioPlayer` (`playChord`, `playSequence`, `stop`, `setVolume`). O `AudioContext` é criado no primeiro toque, como exigem os navegadores.
 - **Piano de verdade:** amostras do `smplr` (SplendidGrandPiano), baixadas da internet no primeiro toque. Para carregar rápido, só uma camada de dinâmica e as notas de C2 a C7.
-- **Sem espera e sem internet:** enquanto as amostras carregam, ou se o download falhar, o player toca com um sintetizador simples de Web Audio (seno e triângulo com decaimento). O som sempre responde. Para uso offline de verdade (PWA), as amostras precisarão ser hospedadas no próprio app.
+- **Sem espera e sem internet:** enquanto as amostras carregam, ou se o download falhar, o player toca com um sintetizador simples de Web Audio (seno e triângulo com decaimento). O som sempre responde. Sem internet, o service worker entrega as amostras já guardadas (ver seção 9).
 - `useAudio()` aplica as Configurações: com o som desligado, os botões de tocar nem aparecem; o volume vem do controle.
 - **Condução de vozes:** sequências de acordes usam `voiceLead` (`domain/music`), que escolhe a inversão mais próxima do acorde anterior.
 - **Metrônomo** (`src/audio/metronome.ts`): agenda cada clique com antecedência no relógio do Web Audio (olha 120 ms à frente a cada 25 ms), o que mantém o tempo preciso mesmo com a aba ocupada. A agenda é uma função pura com testes (`metronomeSchedule.ts`), e o indicador visual acompanha cada batida. Piano e metrônomo compartilham um único `AudioContext` (`src/audio/context.ts`).
@@ -141,7 +141,7 @@ Restrições conhecidas: o Web MIDI funciona em Chrome, Edge e Firefox, **mas n�
 
 - O layout é pensado primeiro para o desktop (navegação lateral e leitura em coluna) e responde até a largura de celular.
 - O teclado visual mostra uma janela de oitavas adaptável e rola horizontalmente em telas pequenas.
-- PWA e uso offline ficam para o futuro. Antes disso, as amostras de áudio precisam ser hospedadas no próprio app.
+- **Sem internet e instalável (PWA):** `public/sw.js` guarda o app inteiro na primeira visita (a lista de arquivos é escrita no build por um plugin em `vite.config.ts`, e a versão do cache muda a cada build) e as amostras de piano na primeira vez que tocam. Páginas: rede primeiro, cópia guardada sem rede. `public/manifest.webmanifest` e os ícones permitem instalar; `app/offline.ts` registra o service worker (só em produção) e guarda o convite de instalação. Configurações → "Sem internet e no celular" baixa o som de piano de uma vez e oferece instalar.
 
 ## 10. Testes
 

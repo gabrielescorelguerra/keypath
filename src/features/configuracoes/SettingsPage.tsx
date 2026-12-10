@@ -4,6 +4,7 @@ import { formatPitchClass, type NoteNaming } from '@/domain/music'
 import { Loading, PageHeader } from '@/ui/Page'
 import { DataPanel } from '../dados/DataPanel.tsx'
 import { MidiSettings } from './MidiSettings.tsx'
+import { OfflineSettings } from './OfflineSettings.tsx'
 import styles from './SettingsPage.module.css'
 
 const NAMINGS: readonly { value: NoteNaming; label: string }[] = [
@@ -102,6 +103,19 @@ export function SettingsPage() {
             </p>
           </div>
           <MidiSettings settings={settings} />
+        </section>
+
+        <section className="ladder" aria-labelledby="sem-internet">
+          <div className="ladder-label">
+            <h2 id="sem-internet" className={styles.groupTitle}>
+              Sem internet e no celular
+            </h2>
+            <p className={styles.groupText}>
+              Instale o app e guarde o som de piano para tocar na igreja ou no ensaio, mesmo sem
+              sinal.
+            </p>
+          </div>
+          <OfflineSettings />
         </section>
 
         <section className="ladder" aria-labelledby="seus-dados">
