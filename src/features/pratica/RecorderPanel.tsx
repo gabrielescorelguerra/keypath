@@ -5,7 +5,6 @@ import { encodeMidiFile, notesFromEvents, type RecordedNote } from '@/domain/pra
 import { midiInput, useMidi } from '@/input'
 import { playNotes } from './playNotes.ts'
 import styles from './Treino.module.css'
-import { saveFile } from '@/platform/saveFile'
 
 type RecordedEvent = Parameters<typeof notesFromEvents>[0][number]
 
@@ -103,7 +102,12 @@ export function RecorderPanel({
   function download() {
     if (!notes) return
     const blob = new Blob([encodeMidiFile(notes, bpm ?? 120)], { type: 'audio/midi' })
-    void saveFile(blob, fileName(new Date()))
+    const url = URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = url
+    link.download = fileName(new Date())
+    link.click()
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000)
   }
 
   if (midi.status !== 'ready') {

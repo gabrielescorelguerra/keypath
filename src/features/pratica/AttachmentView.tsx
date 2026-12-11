@@ -11,8 +11,6 @@ import {
 } from '@/domain/practice'
 import { Badge } from '@/ui/Badges'
 import { Icon } from '@/ui/Icon'
-import { isNativeApp } from '@/platform/native'
-import { saveFile } from '@/platform/saveFile'
 import { playNotes } from './playNotes.ts'
 import styles from './Pratica.module.css'
 
@@ -104,31 +102,16 @@ function FileContent({ attachment }: { readonly attachment: Attachment }) {
         </object>
       )}
       {attachment.kind === 'midi' && <MidiPlayer attachment={attachment} />}
-      {isNativeApp ? (
-        // No app Android não há abas nem downloads: o arquivo sai pelo "Compartilhar".
-        <button
-          type="button"
-          className="button sm"
-          onClick={() =>
-            void getAttachmentBlob(attachment).then(
-              (blob) => blob && saveFile(blob, attachment.name),
-            )
-          }
-        >
-          <Icon name="download" size={14} /> Salvar ou abrir em outro app
-        </button>
-      ) : (
-        <span className="row" style={{ justifyContent: 'flex-start' }}>
-          <a href={url} target="_blank" rel="noopener noreferrer" className="arrow-link xsmall">
-            <Icon name="external" size={14} />
-            Abrir em outra aba
-          </a>
-          <a href={url} download={attachment.name} className="arrow-link xsmall">
-            <Icon name="download" size={14} />
-            Baixar
-          </a>
-        </span>
-      )}
+      <span className="row" style={{ justifyContent: 'flex-start' }}>
+        <a href={url} target="_blank" rel="noopener noreferrer" className="arrow-link xsmall">
+          <Icon name="external" size={14} />
+          Abrir em outra aba
+        </a>
+        <a href={url} download={attachment.name} className="arrow-link xsmall">
+          <Icon name="download" size={14} />
+          Baixar
+        </a>
+      </span>
     </>
   )
 }

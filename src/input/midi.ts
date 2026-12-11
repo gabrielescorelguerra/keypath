@@ -2,11 +2,8 @@
  * Entrada de teclado MIDI (Web MIDI API) — a fonte `NoteInput` prevista na
  * arquitetura (docs/arquitetura.md, seção 8). Funciona no Chrome, no Edge e no
  * Firefox; no Safari e no iOS o navegador não oferece Web MIDI e o estado fica
- * "unsupported". No app Android, as notas chegam pela ponte nativa (nativeMidi.ts).
+ * "unsupported".
  */
-
-import { isNativeApp } from '@/platform/native'
-import { requestNativeMidi } from './nativeMidi.ts'
 
 /** Um evento de nota: tecla pressionada (on) ou solta (off). */
 export interface NoteInputEvent {
@@ -199,7 +196,5 @@ const browserRequest: RequestAccess | null =
     ? (options) => navigator.requestMIDIAccess(options)
     : null
 
-/** A entrada MIDI do app (uma só, compartilhada): Web MIDI ou, no app Android, a ponte nativa. */
-export const midiInput = new MidiInput(
-  browserRequest ?? (isNativeApp ? () => requestNativeMidi() : null),
-)
+/** A entrada MIDI do app (uma só, compartilhada). */
+export const midiInput = new MidiInput(browserRequest)
